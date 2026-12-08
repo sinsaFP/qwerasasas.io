@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ГЕНЕТИКА — Практикум и тренажёр ЕГЭ (Задание 28)</title>
+  <style>
+    :root {
+      --bg-parchment: #F3EBDC;
+      --bg-parchment-deep: #EAE0CC;
+      --card-cream: #F8F2E6;
+      --header-cream: #EDE0C8;
+      --border-dark: #5A3E20;
+      --border-light: #B89F7D;
+      --burgundy: #6B241A;
+      --burgundy-hover: #832D21;
+      --text-dark: #281B12;
+      --text-muted: #66503B;
+      --gold-accent: #C78E45;
+      --gold-bright: #FFD66E;
+      --wood-dark: #211710;
+      --wood-text: #F5EBD6;
+      --ok-bg: #E6F2E6;
+      --ok-border: #2E6B3E;
+      --ok-text: #1E4D2B;
+      --err-bg: #F9E5E5;
+      --err-border: #9E2A2B;
+      --err-text: #7A1C1D;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 18px 14px 48px;
+      background-color: var(--bg-parchment);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(184, 159, 125, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(184, 159, 125, 0.18) 0%, transparent 45%);
+      color: var(--text-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.58;
+    }
+
+    .page-frame {
+      max-width: 1100px;
+      margin: 0 auto;
+      border: 2.5px solid var(--border-dark);
+      padding: 6px;
+      background: var(--bg-parchment);
+      box-shadow: 0 10px 30px rgba(40, 27, 18, 0.14);
+    }
+
+    .page-inner {
+      border: 1px solid var(--border-light);
+      padding: 22px 24px 32px;
+      background: var(--bg-parchment);
+    }
+
+    /* Header Banner */
+    .hero {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .title-banner {
+      display: inline-block;
+      background: var(--card-cream);
+      border: 2px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 4px;
+      max-width: 100%;
+      box-shadow: 0 3px 10px rgba(90, 62, 32, 0.12);
+    }
+
+    .title-banner-inner {
+      border: 1px solid var(--gold-accent);
+      border-radius: 8px;
+      padding: 10px 34px;
+    }
+
+    .title-banner h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.6vw, 2.25rem);
+      color: var(--burgundy);
+      letter-spacing: 0.18em;
+      font-weight: 700;
+    }
+
+    .hero-sub {
+      margin: 10px auto 0;
+      max-width: 720px;
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 1.02rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 0 0 24px;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      background: var(--bg-parchment);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .tab-btn {
+      font-family: Georgia, serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 11px 10px;
+      background: var(--card-cream);
+      color: var(--text-dark);
+      border: 1.5px solid var(--border-dark);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .tab-btn span.tab-small {
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .tab-btn:hover {
+      background: var(--header-cream);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--wood-dark);
+      color: var(--gold-bright);
+      border-color: var(--gold-accent);
+      box-shadow: 0 4px 12px rgba(33, 23, 16, 0.25);
+    }
+
+    .tab-btn.active span.tab-small {
+      color: var(--wood-text);
+      opacity: 0.85;
+    }
+
+    .section-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headings & Cards */
+    .sec-title {
+      font-size: 1.5rem;
+      color: var(--burgundy);
+      margin: 0 0 8px;
+      border-bottom: 2px solid var(--gold-accent);
+      padding-bottom: 6px;
+    }
+
+    .sec-lead {
+      margin: 0 0 20px;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--card-cream);
+      border: 1.5px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(40, 27, 18, 0.06);
+    }
+
+    .card-header {
+      background: var(--header-cream);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 9px 14px;
+      margin: -4px 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-header h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--text-dark);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: var(--wood-dark);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-accent);
+      letter-spacing: 0.03em;
+    }
+
+    .badge-light {
+      background: var(--bg-parchment);
+      color: var(--burgundy);
+      border: 1px solid var(--border-dark);
+    }
+
+    /* Algorithm Grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .step-box {
+      background: #FFFDF8;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--burgundy);
+      border-radius: 6px;
+      padding: 13px 15px;
+    }
+
+    .step-num {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--burgundy);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .step-box h4 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--text-dark);
+    }
+
+    .step-box p {
+      margin: 0;
+      font-size: 0.94rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+      background: #FFFDF8;
+    }
+
+    th, td {
+      border: 1px solid var(--border-light);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--header-cream);
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+      border: 1.5px solid var(--border-dark);
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--burgundy);
+      color: #FFF9EE;
+      border-color: var(--wood-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--burgundy-hover);
+    }
+
+    .btn-secondary {
+      background: var(--header-cream);
+      color: var(--text-dark);
+    }
+
+    .btn-secondary:hover {
+      background: #E2D1B3;
+    }
+
+    .btn-dark {
+      background: var(--wood-dark);
+      color: var(--gold-bright);
+      border-color: var(--gold-accent);
+    }
+
+    .btn-dark:hover {
+      background: #332419;
+    }
+
+    /* Dark Modal-Style Solution Box (matches PPTX modals) */
+    .solution-box {
+      display: none;
+      margin-top: 14px;
+      background: var(--wood-dark);
+      color: var(--wood-text);
+      border: 2px solid var(--gold-accent);
+      border-radius: 9px;
+      padding: 18px 20px;
+      font-size: 0.95rem;
+    }
+
+    .solution-box.open {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .solution-box h4 {
+      margin: 12px 0 5px;
+      color: var(--gold-bright);
+      font-size: 1.02rem;
+    }
+
+    .solution-box h4:first-child {
+      margin-top: 0;
+    }
+
+    .solution-box p {
+      margin: 0 0 8px;
+    }
+
+    .scheme-pre {
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--gold-accent);
+      padding: 10px 13px;
+      border-radius: 4px;
+      margin: 8px 0 12px;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      color: #FFF4DC;
+    }
+
+    
+    /* Student Surname Bar in Practice */
+    .student-bar {
+      background: var(--card-cream);
+      border: 2px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 10px rgba(40, 27, 18, 0.08);
+    }
+
+    .student-bar.has-error {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+    }
+
+    .student-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .surname-field {
+      flex: 1 1 280px;
+    }
+
+    .surname-field label {
+      display: block;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    .surname-field input {
+      width: 100%;
+      padding: 10px 13px;
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      border: 1.5px solid var(--border-dark);
+      border-radius: 6px;
+      background: #FFFDF8;
+      color: var(--text-dark);
+    }
+
+    .surname-field input:focus {
+      outline: none;
+      border-color: var(--burgundy);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(107, 36, 26, 0.12);
+    }
+
+    .student-bar.has-error .surname-field input {
+      border-color: var(--err-border);
+      background: #FFFFFF;
+    }
+
+    .surname-error-msg {
+      display: none;
+      margin-top: 8px;
+      color: var(--err-text);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .student-bar.has-error .surname-error-msg {
+      display: block;
+    }
+
+    .practice-tracker {
+      background: var(--wood-dark);
+      color: var(--wood-text);
+      border: 1.5px solid var(--gold-accent);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      min-width: 230px;
+    }
+
+    .practice-tracker strong {
+      color: var(--gold-bright);
+    }
+
+    /* Practice Tasks (Section 3) */
+    .task-condition {
+      background: #FFFDF8;
+      border: 1px dashed var(--border-dark);
+      border-radius: 7px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.97rem;
+    }
+
+    .practice-step {
+      background: #FFFDF8;
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      padding: 12px 14px;
+      margin-bottom: 11px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .practice-step label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 7px;
+      font-size: 0.95rem;
+    }
+
+    .practice-step select,
+    .practice-step input[type="text"] {
+      width: 100%;
+      padding: 9px 11px;
+      font-family: Georgia, serif;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--border-light);
+      border-radius: 6px;
+      background: var(--card-cream);
+      color: var(--text-dark);
+    }
+
+    .practice-step select:focus,
+    .practice-step input[type="text"]:focus {
+      outline: none;
+      border-color: var(--burgundy);
+      background: #FFFFFF;
+    }
+
+    .practice-step.is-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .practice-step.is-wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+    }
+
+    .step-feedback {
+      margin-top: 7px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .practice-step.is-correct .step-feedback {
+      display: block;
+      color: var(--ok-text);
+    }
+
+    .practice-step.is-wrong .step-feedback {
+      display: block;
+      color: var(--err-text);
+    }
+
+    .task-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    .task-result-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 7px;
+      font-weight: 700;
+      border: 1.5px solid var(--border-dark);
+    }
+
+    .task-result-banner.show {
+      display: block;
+    }
+
+    /* Quiz (Section 4) */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-btn {
+      font-family: Georgia, serif;
+      font-size: 0.86rem;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border-dark);
+      background: var(--card-cream);
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--burgundy);
+      color: #FFF9EE;
+      border-color: var(--burgundy);
+    }
+
+    .progress-bar-wrap {
+      background: var(--header-cream);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      height: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--burgundy), var(--gold-accent));
+      transition: width 0.25s ease;
+    }
+
+    .q-card {
+      background: var(--card-cream);
+      border: 1.5px solid var(--border-dark);
+      border-radius: 9px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+    }
+
+    .q-card.q-correct {
+      border-color: var(--ok-border);
+      background: #F3FAF3;
+    }
+
+    .q-card.q-wrong {
+      border-color: var(--err-border);
+      background: #FDF3F3;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 1.01rem;
+      margin: 0 0 11px;
+    }
+
+    .q-options {
+      display: grid;
+      gap: 7px;
+    }
+
+    .q-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 11px;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      background: #FFFDF8;
+      cursor: pointer;
+      font-size: 0.94rem;
+      transition: background 0.15s;
+    }
+
+    .q-opt:hover {
+      background: var(--header-cream);
+    }
+
+    .q-opt input {
+      margin-top: 4px;
+      accent-color: var(--burgundy);
+    }
+
+    .q-opt.opt-right {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      font-weight: 700;
+    }
+
+    .q-opt.opt-wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+    }
+
+    .q-explain {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      background: var(--wood-dark);
+      color: var(--wood-text);
+      border-left: 4px solid var(--gold-accent);
+      font-size: 0.89rem;
+    }
+
+    .q-explain.show {
+      display: block;
+    }
+
+    .quiz-summary {
+      display: none;
+      background: var(--wood-dark);
+      color: var(--wood-text);
+      border: 2px solid var(--gold-accent);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin: 18px 0;
+      text-align: center;
+    }
+
+    .quiz-summary.show {
+      display: block;
+    }
+
+    .quiz-summary h3 {
+      margin: 0 0 8px;
+      color: var(--gold-bright);
+      font-size: 1.4rem;
+    }
+
+    .summary-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 14px 0 6px;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--gold-accent);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 740px) {
+      .page-inner {
+        padding: 14px 12px 24px;
+      }
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+        position: static;
+      }
+      .title-banner-inner {
+        padding: 8px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-frame">
+    <div class="page-inner">
+      <header class="hero">
+        <div class="title-banner">
+          <div class="title-banner-inner">
+            <h1>✦ ГЕНЕТИКА ✦</h1>
+          </div>
+        </div>
+        <p class="hero-sub">
+          Интерактивный практикум к плакату: алгоритм задания №28 ЕГЭ по биологии, прототипы ФИПИ, тренажёр с автопроверкой и тест по всем 15 темам
+        </p>
+      </header>
+
+      <nav class="nav-tabs" aria-label="Разделы сайта">
+        <button class="tab-btn active" data-tab="algo">
+          1. Как решать №28
+          <span class="tab-small">Алгоритм и критерии</span>
+        </button>
+        <button class="tab-btn" data-tab="fipi">
+          2. Прототипы ФИПИ
+          <span class="tab-small">7 типов с ответами</span>
+        </button>
+        <button class="tab-btn" data-tab="practice">
+          3. Практикум
+          <span class="tab-small">10 задач с проверкой</span>
+        </button>
+        <button class="tab-btn" data-tab="quiz">
+          4. Тест по плакату
+          <span class="tab-small">30 вопросов (15 тем)</span>
+        </button>
+      </nav>
+
+      <!-- ===================== РАЗДЕЛ 1: КАК РЕШАТЬ №28 ===================== -->
+      <section id="tab-algo" class="section-panel active">
+        <h2 class="sec-title">1. Как решать задачи №28 из ЕГЭ по биологии</h2>
+        <p class="sec-lead">
+          Задание №28 — это задача повышенного уровня сложности по генетике, которая приносит до <strong>3 первичных баллов</strong>. Чтобы не потерять баллы на оформлении, важно следовать строгому алгоритму ФИПИ.
+        </p>
+
+        <div class="steps-grid">
+          <div class="step-box">
+            <div class="step-num">Шаг 1</div>
+            <h4>Определите тип наследования</h4>
+            <p>Найдите в тексте маркеры: сцепление с полом (разное расщепление у ♂ и ♀), кроссинговер (2 большие и 2 малые группы потомков), псевдоаутосомность («гомологичные участки X и Y»), летальность (исчезновение класса потомков).</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Шаг 2</div>
+            <h4>Введите чёткие обозначения</h4>
+            <p>Запишите «Дано»: <code>A</code> / <code>a</code>, <code>B</code> / <code>b</code>. Для признаков в половых хромосомах обязательно используйте верхние индексы: <code>X<sup>A</sup></code>, <code>X<sup>a</sup></code>, <code>Y<sup>A</sup></code> (если ген в гомологичном участке) или <code>Z<sup>A</sup></code>, <code>W</code> (у птиц и бабочек).</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Шаг 3</div>
+            <h4>Восстановите генотипы родителей (P)</h4>
+            <p>Начинайте с особей, проявляющих рецессивные признаки (<code>aa</code>, <code>X<sup>a</sup>Y</code>), а также с потомства: если у родителей с доминантным признаком родился рецессивный потомок — оба родителя гетерозиготны.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Шаг 4</div>
+            <h4>Выпишите все гаметы (G)</h4>
+            <p>У дигетерозиготы при сцеплении и кроссинговере образуется 4 типа гамет (2 некроссоверные и 2 кроссоверные). Помните: у самцов дрозофил кроссинговера нет, а у женщин в X-хромосомах он идёт!</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Шаг 5</div>
+            <h4>Оформите потомство (F₁, F₂)</h4>
+            <p><strong>Главное правило ФИПИ:</strong> под каждым генотипом потомка обязательно подпишите его <strong>фенотип</strong> (все признаки из условия) и <strong>пол</strong> (если задача связана с половыми хромосомами).</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Шаг 6</div>
+            <h4>Дайте развёрнутый ответ</h4>
+            <p>Перечитайте последний вопрос задачи. Если просят объяснить появление фенотипических групп — назовите конкретные явления: <em>сцепленное наследование, кроссинговер между аллелями, гибель гомозигот</em> и т.д.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Шпаргалка: как мгновенно распознать прототип задачи</h3>
+            <span class="badge">Лайфхак ЕГЭ</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Подсказка в условии задачи</th>
+                  <th>Тип наследования</th>
+                  <th>На что обратить внимание</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>В потомстве 4 группы: <strong>2 многочисленные и 2 малочисленные</strong> (например, 42, 40, 8, 9)</td>
+                  <td>Неполное сцепление с кроссинговером</td>
+                  <td>Многочисленные группы дают <em>некроссоверные</em> гаметы — по ним определяют, какие аллели сцеплены в одной хромосоме (цис- или транс-положение).</td>
+                </tr>
+                <tr>
+                  <td>Упомянуты <strong>птицы (куры, голуби), бабочки, пресмыкающиеся</strong></td>
+                  <td>Гетерогаметный женский пол (ZW)</td>
+                  <td>Самка — <code>ZW</code>, самец — <code>ZZ</code>! Кроссинговер в половых хромосомах возможен только у самцов (<code>ZZ</code>).</td>
+                </tr>
+                <tr>
+                  <td>«Между X- и Y-хромосомами есть <strong>гомологичные и негомологичные участки</strong>»</td>
+                  <td>Псевдоаутосомное + X-сцепленное наследование</td>
+                  <td>Один ген есть и в X, и в Y (<code>X<sup>A</sup></code>, <code>Y<sup>A</sup></code>), второй — только в X (<code>X<sup>B</sup></code>). Между X и Y идёт кроссинговер по гомологичному участку!</td>
+                </tr>
+                <tr>
+                  <td>Расщепление <strong>2 : 1</strong> вместо 3 : 1 или <strong>6 : 3 : 2 : 1</strong> вместо 9 : 3 : 3 : 1</td>
+                  <td>Летальный аллель (гибель гомозигот)</td>
+                  <td>Укажите в ответе, какой именно генотип (обычно <code>AA</code> или <code>X<sup>a</sup>Y</code>) погибает на эмбриональной стадии.</td>
+                </tr>
+                <tr>
+                  <td>Признак передаётся <strong>от отца ко всем сыновьям</strong> и никогда — дочерям</td>
+                  <td>Голандрический признак (Y-сцепление)</td>
+                  <td>Ген локализован в негомологичном участке Y-хромосомы (<code>Y<sup>A</sup></code>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Критерии оценивания ФИПИ (3 первичных балла)</h3>
+            <span class="badge badge-light">Официальная шкала</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Баллы</th>
+                  <th>За что ставят</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>3 балла</strong></td>
+                  <td>Верно составлены обе схемы скрещивания (указаны генотипы, фенотипы, гаметы и пол где нужно), даны правильные ответы на все вопросы, биологических ошибок нет.</td>
+                </tr>
+                <tr>
+                  <td><strong>2 балла</strong></td>
+                  <td>В целом решение верное, но допущена одна из неточностей: не подписаны фенотипы у родителей или в одном из скрещиваний, не указан пол, либо нет пояснения в ответе.</td>
+                </tr>
+                <tr>
+                  <td><strong>1 балл</strong></td>
+                  <td>Верно составлена только одна схема скрещивания (без ответа на главный вопрос), либо в обеих схемах есть ошибки в определении гамет/фенотипов.</td>
+                </tr>
+                <tr>
+                  <td><strong>0 баллов</strong></td>
+                  <td>Все иные случаи, не соответствующие критериям выше.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== РАЗДЕЛ 2: ПРОТОТИПЫ ФИПИ ===================== -->
+      <section id="tab-fipi" class="section-panel">
+        <h2 class="sec-title">2. Все основные прототипы ФИПИ (Задание 28) с ответами</h2>
+        <p class="sec-lead">
+          Здесь собраны 7 ключевых типов задач, которые регулярно встречаются в реальных вариантах ЕГЭ от ФИПИ. Нажмите кнопку под любой задачей, чтобы открыть эталонное оформление.
+        </p>
+        <div id="fipi-container"></div>
+      </section>
+
+      <!-- ===================== РАЗДЕЛ 3: ПРАКТИКУМ (10 ЗАДАЧ) ===================== -->
+      <section id="tab-practice" class="section-panel">
+        <h2 class="sec-title">3. Задачи для самостоятельного решения (10 задач)</h2>
+        <p class="sec-lead">
+          Решите 10 задач разных прототипов ФИПИ. Перед нажатием кнопки <strong>«Готово»</strong> обязательно впишите свою фамилию — система проверит каждый шаг, покажет, что верно, а что нет, и откроет полный эталонный ответ.
+        </p>
+
+        <div class="student-bar" id="student-bar">
+          <div class="student-bar-row">
+            <div class="surname-field">
+              <label for="student-surname">Фамилия ученика (обязательно перед проверкой):</label>
+              <input type="text" id="student-surname" placeholder="Введите вашу фамилию, например: Иванов" autocomplete="family-name" />
+            </div>
+            <div class="practice-tracker" id="practice-tracker">
+              Ученик: <strong id="tracker-name">не указан</strong><br />
+              Проверено задач: <strong id="tracker-tasks">0 / 10</strong> · Верных шагов: <strong id="tracker-steps">0 / 40</strong>
+            </div>
+          </div>
+          <div class="surname-error-msg" id="surname-error">
+            ⚠ Пожалуйста, впишите вашу фамилию (минимум 2 буквы) перед тем, как нажать «Готово»!
+          </div>
+        </div>
+
+        <div id="practice-container"></div>
+      </section>
+
+      <!-- ===================== РАЗДЕЛ 4: ТЕСТ (30 ВОПРОСОВ) ===================== -->
+      <section id="tab-quiz" class="section-panel">
+        <h2 class="sec-title">4. Итоговый тест по всем темам плаката (30 вопросов)</h2>
+        <p class="sec-lead">
+          Тест охватывает все 15 карточек интерактивной презентации — ровно по <strong>2 вопроса на каждую карточку</strong>. Вы можете пройти весь тест целиком или отфильтровать вопросы по разделу.
+        </p>
+
+        <div class="quiz-controls">
+          <div class="filter-group" id="quiz-filters">
+            <button class="filter-btn active" data-filter="all">Все темы (30)</button>
+            <button class="filter-btn" data-filter="sec1">1) Понятия генетики (6)</button>
+            <button class="filter-btn" data-filter="sec2">2) История генетики (6)</button>
+            <button class="filter-btn" data-filter="sec3">3) Закономерности наследственности (18)</button>
+          </div>
+          <div style="font-size:0.9rem; font-weight:700; color:var(--burgundy);" id="quiz-progress-label">
+            Отвечено: 0 / 30
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div id="quiz-summary" class="quiz-summary"></div>
+        <div id="quiz-container"></div>
+
+        <div class="task-actions" style="justify-content:center; margin-top:20px;">
+          <button class="btn btn-primary" id="quiz-submit-btn">Готово — проверить тест</button>
+          <button class="btn btn-secondary" id="quiz-reset-btn">Сбросить и пройти заново</button>
+        </div>
+      </section>
+
+      <footer>
+        ✦ Интерактивный учебный проект по генетике · Подготовка к ЕГЭ по биологии (Задание №28) ✦
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       TAB SWITCHING
+    ============================================================ */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    /* ============================================================
+       DATA: 7 FIPI PROTOTYPES (SECTION 2)
+    ============================================================ */
+    const FIPI_PROTOTYPES = [
+      {
+        num: 1,
+        type: "Сцепление с X-хромосомой + кроссинговер",
+        title: "Прототип 1. Две X-сцепленные болезни у человека (дальтонизм и гемофилия)",
+        condition: "У человека рецессивные гены дальтонизма (d) и гемофилии (h) локализованы в X-хромосоме. Женщина с нормальным зрением и нормальной свёртываемостью крови, отец которой был дальтоником, а мать страдала гемофилией, вышла замуж за мужчину без этих заболеваний. В этом браке родился сын с обоими заболеваниями. Составьте схему решения задачи. Определите генотипы родителей, генотипы, фенотипы и пол возможного потомства. Как объяснить рождение сына с обоими заболеваниями?",
+        solution: {
+          given: "Xᴰ — нормальное зрение, Xᵈ — дальтонизм;\nXᴴ — нормальная свёртываемость крови, Xʰ — гемофилия.",
+          scheme: "P:  ♀ Xᴰʰ Xᵈᴴ (здорова, носительница)  ×  ♂ Xᴰᴴ Y (здоров)\n\nG:  ♀ некроссоверные: Xᴰʰ, Xᵈᴴ\n      кроссоверные:   Xᴰᴴ, Xᵈʰ\n    ♂ Xᴰᴴ, Y\n\nF₁:\n• Xᴰʰ Xᴰᴴ — девочка, нормальное зрение, норм. свёртываемость\n• Xᵈᴴ Xᴰᴴ — девочка, нормальное зрение, норм. свёртываемость\n• Xᴰᴴ Xᴰᴴ — девочка, нормальное зрение, норм. свёртываемость\n• Xᵈʰ Xᴰᴴ — девочка, нормальное зрение, норм. свёртываемость\n• Xᴰʰ Y   — мальчик, нормальное зрение, гемофилия\n• Xᵈᴴ Y   — мальчик, дальтонизм, норм. свёртываемость\n• Xᴰᴴ Y   — мальчик, нормальное зрение, норм. свёртываемость\n• Xᵈʰ Y   — мальчик, дальтонизм, гемофилия (кроссоверный)",
+          answer: "У матери гены находились в транс-положении (Xᴰʰ от матери-гемофилика и Xᵈᴴ от отца-дальтоника). Рождение сына-дальтоника с гемофилией (XᵈʰY) объясняется тем, что в профазе I мейоза у матери произошёл кроссинговер между X-хромосомами, в результате чего образовалась кроссоверная яйцеклетка Xᵈʰ, оплодотворённая сперматозоидом с Y-хромосомой."
+        }
+      },
+      {
+        num: 2,
+        type: "Псевдоаутосомное наследование (X и Y)",
+        title: "Прототип 2. Гомологичный участок X- и Y-хромосом (ксеродерма + гемофилия)",
+        condition: "У человека между X- и Y-хромосомами существуют псевдоаутосомные (гомологичные) участки, содержащие аллели одного гена, и между ними может происходить кроссинговер. Один из таких генов вызывает пигментную ксеродерму (рецессивный аллель a). Рецессивный аллель гемофилии (h) находится в негомологичном участке X-хромосомы. Женщина, не имеющая этих заболеваний, мать которой страдала ксеродермой, а отец — гемофилией, вышла замуж за здорового мужчину, отец которого страдал ксеродермой. Родившаяся в этом браке дигетерозиготная здоровая дочь вышла замуж за мужчину с ксеродермой, не страдающего гемофилией. Составьте схемы решения задачи. Возможно ли рождение в первом браке ребёнка, страдающего обеими болезнями?",
+        solution: {
+          given: "Xᴬ, Yᴬ — отсутствие ксеродермы; Xᵃ, Yᵃ — пигментная ксеродерма (гомологичный участок X и Y);\nXᴴ — нормальная свёртываемость, Xʰ — гемофилия (негомологичный участок X).",
+          scheme: "1-й брак:\nP₁: ♀ Xᴬʰ Xᵃᴴ (здорова)  ×  ♂ Xᴬᴴ Yᵃ (здоров)\nG₁: ♀ Xᴬʰ, Xᵃᴴ (некросс.), Xᴬᴴ, Xᵃʰ (кросс.)\n    ♂ Xᴬᴴ, Yᵃ (некросс.), Xᵃᴴ, Yᴬ (кросс.)\n\nДочь из условия — дигетерозигота (здорова): Xᴬʰ Xᵃᴴ (или Xᴬᴴ Xᵃʰ).\nДля 2-го брака (берём некроссоверную дочь Xᴬʰ Xᵃᴴ):\nP₂: ♀ Xᴬʰ Xᵃᴴ (здорова)  ×  ♂ Xᵃᴴ Yᵃ (ксеродерма, норм. свёртываемость)\nG₂: ♀ Xᴬʰ, Xᵃᴴ (некросс.), Xᴬᴴ, Xᵃʰ (кросс.)\n    ♂ Xᵃᴴ, Yᵃ\n\nF₂:\n• Xᴬʰ Xᵃᴴ, Xᵃᴴ Xᵃᴴ (ксеродерма), Xᴬᴴ Xᵃᴴ, Xᵃʰ Xᵃᴴ (ксеродерма) — девочки\n• Xᴬʰ Yᵃ (гемофилия), Xᵃᴴ Yᵃ (ксеродерма), Xᴬᴴ Yᵃ (здоров), Xᵃʰ Yᵃ (ксеродерма и гемофилия) — мальчики",
+          answer: "В первом браке рождение ребёнка с обеими болезнями возможно: это сын с генотипом XᵃʰYᵃ (кроссоверная яйцеклетка матери Xᵃʰ + некроссоверный сперматозоид отца Yᵃ)."
+        }
+      },
+      {
+        num: 3,
+        type: "Наследование у птиц (ZW / ZZ)",
+        title: "Прототип 3. Гетерогаметный женский пол (куры: окраска + хохолок)",
+        condition: "У птиц гетерогаметным полом является женский (ZW). При скрещивании курицы с рябым оперением и хохолком с петухом с чёрным оперением без хохолка в потомстве получили рябых петухов с хохолком и без него, а также чёрных кур с хохолком и без него. Затем рябых петухов с хохолком из F₁ скрестили с чёрными курами с хохолком из F₁. Составьте схемы скрещиваний, определите генотипы и фенотипы всех особей.",
+        solution: {
+          given: "Аутосомный признак: A — наличие хохолка, a — отсутствие хохолка (одинаково у обоих полов).\nСцепленный с Z-хромосомой (крисс-кросс: материнский признак у сыновей, отцовский у дочерей): Zᴮ — рябое оперение, Zᵇ — чёрное оперение.",
+          scheme: "1-е скрещивание:\nP₁: ♀ Aa Zᴮ W (рябая, с хохолком)  ×  ♂ aa Zᵇ Zᵇ (чёрный, без хохолка)\nG₁: ♀ AZᴮ, aZᴮ, AW, aW   |   ♂ aZᵇ\nF₁:\n• Aa Zᴮ Zᵇ — петух, рябой, с хохолком\n• aa Zᴮ Zᵇ — петух, рябой, без хохолка\n• Aa Zᵇ W  — курица, чёрная, с хохолком\n• aa Zᵇ W  — курица, чёрная, без хохолка\n\n2-е скрещивание (рябые петухи с хохолком × чёрные куры с хохолком из F₁):\nP₂: ♀ Aa Zᵇ W (чёрная, с хохолком)  ×  ♂ Aa Zᴮ Zᵇ (рябой, с хохолком)\nG₂: ♀ AZᵇ, aZᵇ, AW, aW   |   ♂ AZᴮ, AZᵇ, aZᴮ, aZᵇ\nF₂ (16 комбинаций):\n• Петухи (ZZ): 3 A_ZᴮZᵇ (рябые с хохолком), 3 A_ZᵇZᵇ (чёрные с хохолком), 1 aaZᴮZᵇ (рябой без хохолка), 1 aaZᵇZᵇ (чёрный без хохолка)\n• Куры (ZW): 3 A_ZᴮW (рябые с хохолком), 3 A_ZᵇW (чёрные с хохолком), 1 aaZᴮW (рябая без хохолка), 1 aaZᵇW (чёрная без хохолка)",
+          answer: "Ген окраски оперения сцеплен с Z-хромосомой (рябая окраска доминирует), а ген хохолка находится в аутосоме (наличие хохолка доминирует). Во втором скрещивании наблюдается расщепление по фенотипу 3 : 3 : 1 : 1 среди петухов и 3 : 3 : 1 : 1 среди кур."
+        }
+      },
+      {
+        num: 4,
+        type: "Аутосомное сцепление + кроссинговер",
+        title: "Прототип 4. Дрозофилы / растения (4 неравные фенотипические группы)",
+        condition: "При скрещивании растения томата с высоким стеблем и округлыми плодами с карликовым растением с грушевидными плодами всё потомство F₁ имело высокий стебель и округлые плоды. В анализирующем скрещивании гибрида F₁ с карликовым растением с грушевидными плодами получили: 41 высокий с округлыми плодами, 43 карликовых с грушевидными, 8 высоких с грушевидными и 8 карликовых с округлыми плодами. Составьте схемы скрещиваний и объясните полученное расщепление.",
+        solution: {
+          given: "A — высокий стебель, a — карликовый стебель;\nB — округлые плоды, b — грушевидные плоды.",
+          scheme: "1-е скрещивание:\nP₁: ♀ AB // AB (высокий, округлые)  ×  ♂ ab // ab (карликовый, грушевидные)\nG₁: ♀ AB   |   ♂ ab\nF₁: 100% AB // ab (высокий, округлые)\n\n2-е скрещивание (анализирующее):\nP₂: ♀ AB // ab (высокий, округлые)  ×  ♂ ab // ab (карликовый, грушевидные)\nG₂: ♀ некроссоверные: AB, ab; кроссоверные: Ab, aB   |   ♂ ab\nF₂:\n• AB // ab — высокий, округлые (41 шт. — некроссоверные)\n• ab // ab — карликовый, грушевидные (43 шт. — некроссоверные)\n• Ab // ab — высокий, грушевидные (8 шт. — кроссоверные)\n• aB // ab — карликовый, округлые (8 шт. — кроссоверные)",
+          answer: "Гены высоты стебля и формы плодов сцеплены в одной аутосоме (AB и ab). Появление двух многочисленных (41 и 43) и двух малочисленных (8 и 8) групп объясняется неполным сцеплением и кроссинговером между генами A и B. Частота кроссинговера = (8 + 8) / 100 = 16%, значит расстояние между генами — 16 морганид."
+        }
+      },
+      {
+        num: 5,
+        type: "Летальный аллель (гибель гомозигот)",
+        title: "Прототип 5. Гибель доминантных гомозигот (расщепление 2 : 1)",
+        condition: "У кур ген укороченных ног (A) доминирует над нормальной длиной ног (a), но в гомозиготном состоянии (AA) вызывает гибель эмбрионов. Ген рябого оперения (Zᴮ) сцеплен с Z-хромосомой и доминирует над чёрным (Zᵇ). Скрестили коротконогую чёрную курицу с коротконогим рябым петухом, мать которого была чёрной. Определите генотипы родителей, возможного потомства и соотношение фенотипов среди выживших цыплят.",
+        solution: {
+          given: "A — короткие ноги (AA — леталь), a — нормальные ноги;\nZᴮ — рябое оперение, Zᵇ — чёрное оперение.",
+          scheme: "P: ♀ Aa Zᵇ W (коротконогая, чёрная)  ×  ♂ Aa Zᴮ Zᵇ (коротконогий, рябой)\nG: ♀ AZᵇ, aZᵇ, AW, aW   |   ♂ AZᴮ, AZᵇ, aZᴮ, aZᵇ\n\nF₁ (генотипы AA_ погибают на стадии эмбриона — 4 из 16):\nВыжившие петухи (ZZ):\n• 2 Aa Zᴮ Zᵇ — коротконогие рябые\n• 2 Aa Zᵇ Zᵇ — коротконогие чёрные\n• 1 aa Zᴮ Zᵇ — с норм. ногами рябой\n• 1 aa Zᵇ Zᵇ — с норм. ногами чёрный\nВыжившие куры (ZW):\n• 2 Aa Zᴮ W — коротконогие рябые\n• 2 Aa Zᵇ W — коротконогие чёрные\n• 1 aa Zᴮ W — с норм. ногами рябая\n• 1 aa Zᵇ W — с норм. ногами чёрная",
+          answer: "Из-за гибели всех гомозигот AA на эмбриональной стадии (25% всех зигот) среди выживших цыплят наблюдается расщепление по длине ног 2 : 1, а по двум признакам внутри каждого пола — 2 : 2 : 1 : 1."
+        }
+      },
+      {
+        num: 6,
+        type: "Группы крови АВ0 + X-сцепление",
+        title: "Прототип 6. Множественный аллелизм (группы крови) и гемофилия",
+        condition: "У здоровых родителей, имеющих II и III группы крови, родился сын с I группой крови и гемофилией. Составьте схему решения задачи. Определите генотипы родителей и вероятность рождения в этой семье здорового ребёнка со II группой крови.",
+        solution: {
+          given: "Iᴬ, Iᴮ, i⁰ — аллели групп крови (I — i⁰i⁰, II — IᴬIᴬ/Iᴬi⁰, III — IᴮIᴮ/Iᴮi⁰, IV — IᴬIᴮ);\nXᴴ — нормальная свёртываемость, Xʰ — гемофилия.",
+          scheme: "Так как у сына I группа крови (i⁰i⁰), оба родителя гетерозиготны по группе крови (Iᴬi⁰ и Iᴮi⁰).\nТак как сын болен гемофилией (XʰY), мать — носительница (XᴴXʰ), а отец здоров (XᴴY).\n\nP: ♀ Iᴬi⁰ XᴴXʰ (II группа, здорова)  ×  ♂ Iᴮi⁰ XᴴY (III группа, здоров)\nG: ♀ IᴬXᴴ, IᴬXʰ, i⁰Xᴴ, i⁰Xʰ   |   ♂ IᴮXᴴ, IᴮY, i⁰Xᴴ, i⁰Y\n\nВсего 16 комбинаций в F₁. Здоровые дети со II группой крови (генотип Iᴬi⁰ и без гемофилии):\n• Iᴬi⁰ XᴴXᴴ — девочка, II группа, здорова (1/16)\n• Iᴬi⁰ XᴴXʰ — девочка, II группа, здорова (1/16)\n• Iᴬi⁰ XᴴY  — мальчик, II группа, здоров (1/16)\n(Мальчик Iᴬi⁰ XʰY имеет II группу, но болен гемофилией — не подходит!)",
+          answer: "Вероятность рождения здорового ребёнка со II группой крови составляет 3/16, или 18,75%."
+        }
+      },
+      {
+        num: 7,
+        type: "Взаимодействие неаллельных генов",
+        title: "Прототип 7. Комплементарность (нормальный слух / окраска цветков)",
+        condition: "У душистого горошка пурпурная окраска цветков развивается только при наличии двух доминантных неаллельных генов (A и B), при отсутствии хотя бы одного из них цветки белые. При скрещивании двух белоцветковых растений все гибриды F₁ оказались с пурпурными цветками. Определите генотипы родителей, потомства F₁ и расщепление по фенотипу в F₂ при самоопылении гибридов F₁.",
+        solution: {
+          given: "A_B_ — пурпурные цветки (комплементарное взаимодействие);\nA_bb, aaB_, aabb — белые цветки.",
+          scheme: "1-е скрещивание:\nP₁: ♀ AAbb (белые)  ×  ♂ aaBB (белые)\nG₁: ♀ Ab   |   ♂ aB\nF₁: 100% AaBb (пурпурные цветки)\n\n2-е скрещивание:\nP₂: ♀ AaBb (пурпурные)  ×  ♂ AaBb (пурпурные)\nG₂: AB, Ab, aB, ab (у обоих родителей)\nF₂ (16 комбинаций):\n• 9 A_B_ — пурпурные цветки\n• 3 A_bb + 3 aaB_ + 1 aabb = 7 — белые цветки",
+          answer: "В F₂ наблюдается расщепление по фенотипу 9 пурпурных : 7 белых. Это классический случай комплементарного взаимодействия неаллельных генов."
+        }
+      }
+    ];
+
+    const fipiContainer = document.getElementById('fipi-container');
+    FIPI_PROTOTYPES.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-header">
+          <h3>${item.title}</h3>
+          <span class="badge">${item.type}</span>
+        </div>
+        <div class="task-condition">${item.condition}</div>
+        <button class="btn btn-dark toggle-sol-btn" data-sol="fipi-sol-${item.num}">
+          Показать эталонный ответ и схему
+        </button>
+        <div class="solution-box" id="fipi-sol-${item.num}">
+          <h4>Дано:</h4>
+          <div class="scheme-pre">${item.solution.given}</div>
+          <h4>Схема решения (по критериям ФИПИ):</h4>
+          <div class="scheme-pre">${item.solution.scheme}</div>
+          <h4>Эталонный ответ и пояснение:</h4>
+          <p>${item.solution.answer}</p>
+        </div>
+      `;
+      fipiContainer.appendChild(card);
+    });
+
+    fipiContainer.addEventListener('click', e => {
+      if (e.target.classList.contains('toggle-sol-btn')) {
+        const box = document.getElementById(e.target.dataset.sol);
+        const isOpen = box.classList.toggle('open');
+        e.target.textContent = isOpen ? 'Скрыть эталонный ответ' : 'Показать эталонный ответ и схему';
+      }
+    });
+
+    /* ============================================================
+       DATA: 10 INTERACTIVE PRACTICE TASKS (SECTION 3)
+    ============================================================ */
+    const PRACTICE_TASKS = [
+      {
+        id: "p1",
+        badge: "Задача 1 из 10 · X-сцепление и кроссинговер",
+        title: "Дальтонизм и куриная слепота у человека",
+        condition: "У человека рецессивные гены дальтонизма (d) и куриной слепоты (b) расположены в X-хромосоме. Женщина, не имеющая этих заболеваний, у матери которой была куриная слепота, а у отца — дальтонизм, вышла замуж за здорового мужчину. В браке родился сын с обоими заболеваниями. Решите задачу по шагам и нажмите «Готово».",
+        steps: [
+          {
+            id: "p1_s1",
+            label: "1. Определите генотип матери (♀):",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "XDb XdB", t: "Xᴰᵇ Xᵈᴮ (транс-положение: d от отца, b от матери)" },
+              { v: "XDB Xdb", t: "Xᴰᴮ Xᵈᵇ (цис-положение)" },
+              { v: "XDB XDB", t: "Xᴰᴮ Xᴰᴮ (доминантная гомозигота)" },
+              { v: "Xdb Xdb", t: "Xᵈᵇ Xᵈᵇ (рецессивная гомозигота)" }
+            ],
+            correct: "XDb XdB",
+            hint: "От отца-дальтоника дочь получила Xᵈᴮ, а от матери с куриной слепотой — Xᴰᵇ."
+          },
+          {
+            id: "p1_s2",
+            label: "2. Определите генотип отца (♂):",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "XDB Y", t: "Xᴰᴮ Y" },
+              { v: "Xdb Y", t: "Xᵈᵇ Y" },
+              { v: "XDb Y", t: "Xᴰᵇ Y" },
+              { v: "XDB YDB", t: "Xᴰᴮ Yᴰᴮ" }
+            ],
+            correct: "XDB Y",
+            hint: "Отец здоров, а оба гена находятся только в X-хромосоме, поэтому его генотип — Xᴰᴮ Y."
+          },
+          {
+            id: "p1_s3",
+            label: "3. Сколько всего типов гамет образует мать с учётом кроссинговера?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "2", t: "2 типа (Xᴰᵇ и Xᵈᴮ)" },
+              { v: "4", t: "4 типа (некроссоверные Xᴰᵇ, Xᵈᴮ и кроссоверные Xᴰᴮ, Xᵈᵇ)" },
+              { v: "1", t: "1 тип (Xᴰᴮ)" },
+              { v: "8", t: "8 типов" }
+            ],
+            correct: "4",
+            hint: "Дигетерозиготная женщина при неполном сцеплении в X-хромосомах образует 4 типа гамет."
+          },
+          {
+            id: "p1_s4",
+            label: "4. Какой генотип у больного сына и почему он родился?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "cross", t: "Xᵈᵇ Y — образовался из кроссоверной яйцеклетки матери Xᵈᵇ и сперматозоида Y" },
+              { v: "nocross", t: "Xᵈᵇ Y — образовался из некроссоверной яйцеклетки матери" },
+              { v: "father", t: "Xᵈᵇ Y — получил оба рецессивных аллеля от отца" },
+              { v: "mut", t: "Xᴰᴮ Y — проявился из-за неполного доминирования" }
+            ],
+            correct: "cross",
+            hint: "У матери аллели d и b были в разных X-хромосомах; объединить их в одной гамете Xᵈᵇ мог только кроссинговер."
+          }
+        ],
+        solution: {
+          scheme: "Дано: Xᴰ — нормальное зрение, Xᵈ — дальтонизм; Xᴮ — норм. сумеречное зрение, Xᵇ — куриная слепота.\n\nP: ♀ Xᴰᵇ Xᵈᴮ (здорова)  ×  ♂ Xᴰᴮ Y (здоров)\nG: ♀ некроссоверные: Xᴰᵇ, Xᵈᴮ; кроссоверные: Xᴰᴮ, Xᵈᵇ\n   ♂ Xᴰᴮ, Y\n\nF₁:\n• Девочки: XᴰᵇXᴰᴮ, XᵈᴮXᴰᴮ, XᴰᴮXᴰᴮ, XᵈᵇXᴰᴮ — все здоровы (100%)\n• Мальчики:\n  XᴰᵇY — куриная слепота (некросс.)\n  XᵈᴮY — дальтонизм (некросс.)\n  XᴰᴮY — здоров (кросс.)\n  XᵈᵇY — дальтонизм и куриная слепота (кросс.)",
+          answer: "Генотипы родителей: ♀ XᴰᵇXᵈᴮ, ♂ XᴰᴮY. Рождение сына с обоими заболеваниями (XᵈᵇY) обусловлено кроссинговером между X-хромосомами матери в профазе I мейоза и последующим слиянием кроссоверной гаметы Xᵈᵇ со сперматозоидом Y."
+        }
+      },
+      {
+        id: "p2",
+        badge: "Задача 2 из 10 · Наследование у птиц (ZW / ZZ)",
+        title: "Окраска оперения и форма гребня у кур",
+        condition: "У кур розовидный гребень (R) доминирует над листовидным (r) и наследуется аутосомно. Золотистая окраска оперения (Zᵇ) рецессивна по отношению к серебристой (Zᴮ) и сцеплена с Z-хромосомой. Скрестили гомозиготную серебристую курицу с листовидным гребнем и гетерозиготного по обоим признакам серебристого петуха с розовидным гребнем. Определите генотипы родителей и долю золотистых цыплят с розовидным гребнем.",
+        steps: [
+          {
+            id: "p2_s1",
+            label: "1. Какой пол у кур является гетерогаметным?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "female", t: "Женский (курица — ZW, петух — ZZ)" },
+              { v: "male", t: "Мужской (петух — XY, курица — XX)" }
+            ],
+            correct: "female",
+            hint: "У всех птиц (а также бабочек и рептилий) гетерогаметен женский пол — ZW."
+          },
+          {
+            id: "p2_s2",
+            label: "2. Выберите правильные генотипы родителей (P):",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "p_ok", t: "♀ rr Zᴮ W  ×  ♂ Rr Zᴮ Zᵇ" },
+              { v: "p_w1", t: "♀ rr Zᴮ Zᴮ  ×  ♂ Rr Zᴮ W" },
+              { v: "p_w2", t: "♀ RR Zᵇ W  ×  ♂ Rr Zᴮ Zᵇ" },
+              { v: "p_w3", t: "♀ rr Zᵇ W  ×  ♂ rr Zᴮ Zᵇ" }
+            ],
+            correct: "p_ok",
+            hint: "Курица (ZW) имеет рецессивный листовидный гребень (rr) и серебристое оперение (ZᴮW). Петух (ZZ) гетерозиготен по обоим признакам: Rr ZᴮZᵇ."
+          },
+          {
+            id: "p2_s3",
+            label: "3. Какого пола будут ВСЕ золотистые цыплята в этом скрещивании?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "hens", t: "Только курочки (Zᵇ W)" },
+              { v: "roosters", t: "Только петушки (Zᵇ Zᵇ)" },
+              { v: "both", t: "Поровну курочки и петушки" }
+            ],
+            correct: "hens",
+            hint: "От матери-курицы все петушки получают Zᴮ (значит, они все серебристые), а курочки получают W от матери и могут получить Zᵇ от отца (ZᵇW — золотистые)."
+          },
+          {
+            id: "p2_s4",
+            label: "4. Какова доля золотистых цыплят с розовидным гребнем среди всего потомства F₁?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "12.5", t: "12,5% (1/8)" },
+              { v: "25", t: "25% (1/4)" },
+              { v: "50", t: "50% (1/2)" },
+              { v: "6.25", t: "6,25% (1/16)" }
+            ],
+            correct: "12.5",
+            hint: "Вероятность розовидного гребня (Rr) = 1/2, вероятность золотистой курочки (ZᵇW) = 1/4. Итого: 1/2 × 1/4 = 1/8 = 12,5%."
+          }
+        ],
+        solution: {
+          scheme: "Дано: R — розовидный гребень, r — листовидный; Zᴮ — серебристое оперение, Zᵇ — золотистое.\n\nP: ♀ rr Zᴮ W (листовидный, серебристая)  ×  ♂ Rr Zᴮ Zᵇ (розовидный, серебристый)\nG: ♀ rZᴮ, rW   |   ♂ RZᴮ, RZᵇ, rZᴮ, rZᵇ\n\nF₁ (8 комбинаций):\n• Rr Zᴮ Zᴮ — петух, розовидный, серебристый (1/8)\n• Rr Zᴮ Zᵇ — петух, розовидный, серебристый (1/8)\n• rr Zᴮ Zᴮ — петух, листовидный, серебристый (1/8)\n• rr Zᴮ Zᵇ — петух, листовидный, серебристый (1/8)\n• Rr Zᴮ W  — курица, розовидный, серебристая (1/8)\n• Rr Zᵇ W  — курица, розовидный, золотистая (1/8)  ← искомый класс!\n• rr Zᴮ W  — курица, листовидный, серебристая (1/8)\n• rr Zᵇ W  — курица, листовидный, золотистая (1/8)",
+          answer: "Генотипы родителей: ♀ rr ZᴮW и ♂ Rr ZᴮZᵇ. Золотистые цыплята с розовидным гребнем — это исключительно курочки с генотипом Rr ZᵇW; их доля составляет 1/8 (12,5%) от всего потомства."
+        }
+      },
+      {
+        id: "p3",
+        badge: "Задача 3 из 10 · Псевдоаутосомное наследование (X и Y)",
+        title: "Ихтиоз (гомологичный участок X и Y) и дальтонизм",
+        condition: "У человека между X- и Y-хромосомами есть гомологичные участки, где возможен кроссинговер. Один из таких генов определяет развитие нормальной кожи (A) и ихтиоза (a). Рецессивный ген дальтонизма (d) локализован в негомологичном участке X-хромосомы. Дигетерозиготная женщина с нормальной кожей и нормальным зрением (мать которой имела ихтиоз, а отец был дальтоником) вышла замуж за здорового мужчину, мать которого страдала ихтиозом.",
+        steps: [
+          {
+            id: "p3_s1",
+            label: "1. Выберите генотип женщины (♀):",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "w_ok", t: "Xᴬᵈ Xᵃᴰ (от отца Xᴬᵈ, от матери Xᵃᴰ)" },
+              { v: "w_err1", t: "Xᴬᴰ Xᵃᵈ" },
+              { v: "w_err2", t: "Xᵃᵈ Xᵃᵈ" },
+              { v: "w_err3", t: "Xᴬᴰ Xᴬᴰ" }
+            ],
+            correct: "w_ok",
+            hint: "От матери с ихтиозом (aa) она получила Xᵃᴰ, а от отца-дальтоника (без ихтиоза) — Xᴬᵈ."
+          },
+          {
+            id: "p3_s2",
+            label: "2. Выберите генотип мужчины (♂):",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "m_ok", t: "Xᵃᴰ Yᴬ (от матери Xᵃᴰ, от отца Yᴬ)" },
+              { v: "m_err1", t: "Xᴬᴰ Yᵃ" },
+              { v: "m_err2", t: "Xᴬᴰ Y" },
+              { v: "m_err3", t: "Xᵃᵈ Yᵃ" }
+            ],
+            correct: "m_ok",
+            hint: "Свою единственную X-хромосому мужчина получает от матери (больной ихтиозом → Xᵃᴰ), а поскольку сам он здоров, доминантный аллель A находится в его Y-хромосоме (Yᴬ)."
+          },
+          {
+            id: "p3_s3",
+            label: "3. Какие кроссоверные гаметы образует мужчина (♂ Xᵃᴰ Yᴬ)?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "g_ok", t: "Xᴬᴰ и Yᵃ (обмен аллелями A и a в гомологичном участке)" },
+              { v: "g_err1", t: "У мужчин кроссинговер между X и Y вообще невозможен" },
+              { v: "g_err2", t: "Xᵃᵈ и Yᴰ" },
+              { v: "g_err3", t: "Xᴬᵈ и Yᴬ" }
+            ],
+            correct: "g_ok",
+            hint: "В псевдоаутосомном участке X и Y обмениваются аллелями A и a: из Xᵃᴰ и Yᴬ получаются кроссоверные гаметы Xᴬᴰ и Yᵃ."
+          },
+          {
+            id: "p3_s4",
+            label: "4. Может ли в этом браке родиться сын с обоими заболеваниями (ихтиозом и дальтонизмом)?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "yes", t: "Да (генотип Xᵃᵈ Yᵃ — из кроссоверной гаметы матери Xᵃᵈ и кроссоверной гаметы отца Yᵃ)" },
+              { v: "no", t: "Нет, так как у отца в Y-хромосоме доминантный ген A" }
+            ],
+            correct: "yes",
+            hint: "При двойном совпадении кроссоверных гамет (♀ Xᵃᵈ + ♂ Yᵃ) родится мальчик XᵃᵈYᵃ с ихтиозом и дальтонизмом."
+          }
+        ],
+        solution: {
+          scheme: "Дано: Xᴬ, Yᴬ — нормальная кожа, Xᵃ, Yᵃ — ихтиоз (гомологичный участок X и Y);\nXᴰ — нормальное зрение, Xᵈ — дальтонизм (негомологичный участок X).\n\nP: ♀ Xᴬᵈ Xᵃᴰ (здорова)  ×  ♂ Xᵃᴰ Yᴬ (здоров)\nG: ♀ некросс.: Xᴬᵈ, Xᵃᴰ;  кросс.: Xᴬᴰ, Xᵃᵈ\n   ♂ некросс.: Xᵃᴰ, Yᴬ;   кросс.: Xᴬᴰ, Yᵃ\n\nКлючевые классы в F₁:\n• Девочки: все с нормальным зрением (получают Xᴰ от отца); часть здоровы (Xᴬ_Xᵃᴰ, X_Xᴬᴰ), часть с ихтиозом (XᵃᴰXᵃᴰ, XᵃᵈXᵃᴰ).\n• Мальчики: здоровые (XᴬᴰYᴬ, XᵃᴰYᴬ, XᴬᴰYᵃ), дальтоники (XᴬᵈYᴬ, XᵃᵈYᴬ, XᴬᵈYᵃ), с ихтиозом (XᵃᴰYᵃ) и с обоими заболеваниями — XᵃᵈYᵃ (кроссоверные гаметы обоих родителей).",
+          answer: "Генотипы родителей: ♀ XᴬᵈXᵃᴰ и ♂ XᵃᴰYᴬ. Рождение сына с ихтиозом и дальтонизмом (XᵃᵈYᵃ) возможно при слиянии кроссоверной яйцеклетки матери Xᵃᵈ и кроссоверного сперматозоида отца Yᵃ."
+        }
+      },
+      {
+        id: "p4",
+        badge: "Задача 4 из 10 · Аутосомное сцепление и кроссинговер",
+        title: "Форма и окраска семян кукурузы (расчёт в морганидах)",
+        condition: "У кукурузы гладкие семена (A) доминируют над морщинистыми (a), а окрашенные (B) — над неокрашенными (b). При скрещивании чистых линий с гладкими окрашенными и морщинистыми неокрашенными семенами всё потомство F₁ имело гладкие окрашенные семена. В анализирующем скрещивании гибридов F₁ получили: 415 гладких окрашенных, 405 морщинистых неокрашенных, 92 гладких неокрашенных и 88 морщинистых окрашенных семян.",
+        steps: [
+          {
+            id: "p4_s1",
+            label: "1. Как расположены аллели в хромосомах гибрида F₁?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "cis", t: "AB // ab (цис-положение: доминантные сцеплены с доминантными)" },
+              { v: "trans", t: "Ab // aB (транс-положение)" },
+              { v: "indep", t: "В разных негомологичных хромосомах (независимое наследование)" },
+              { v: "hom", t: "AB // AB (дигомозигота)" }
+            ],
+            correct: "cis",
+            hint: "Многочисленные группы (415 и 405) соответствуют некроссоверным гаметам AB и ab, значит гибрид имеет генотип AB // ab."
+          },
+          {
+            id: "p4_s2",
+            label: "2. Какие гаметы гибрида F₁ являются кроссоверными?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "cr_ok", t: "Ab и aB" },
+              { v: "cr_w1", t: "AB и ab" },
+              { v: "cr_w2", t: "Только ab" },
+              { v: "cr_w3", t: "AA и bb" }
+            ],
+            correct: "cr_ok",
+            hint: "Кроссоверные гаметы образуются в результате обмена участками хромосом и дают малочисленные группы (92 и 88): Ab и aB."
+          },
+          {
+            id: "p4_s3",
+            label: "3. Чем объясняется появление 4 неравных фенотипических групп в Fₐ?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "exp_ok", t: "Неполным сцеплением генов A и B и кроссинговером в профазе I мейоза" },
+              { v: "exp_w1", t: "Третьим законом Менделя (независимым наследованием)" },
+              { v: "exp_w2", t: "Гибелью части гомозиготных семян" },
+              { v: "exp_w3", t: "Комплементарным взаимодействием неаллельных генов" }
+            ],
+            correct: "exp_ok",
+            hint: "Две многочисленные и две малочисленные группы — классический признак неполного сцепления с кроссинговером."
+          },
+          {
+            id: "p4_s4",
+            label: "4. Чему равно расстояние между генами A и B в морганидах?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "18", t: "18 морганид (18%)" },
+              { v: "9", t: "9 морганид (9%)" },
+              { v: "41", t: "41 морганида (41%)" },
+              { v: "82", t: "82 морганиды (82%)" }
+            ],
+            correct: "18",
+            hint: "Всего семян: 415 + 405 + 92 + 88 = 1000. Кроссоверных: 92 + 88 = 180. Частота кроссинговера: 180 / 1000 = 18% = 18 морганид."
+          }
+        ],
+        solution: {
+          scheme: "Дано: A — гладкие семена, a — морщинистые; B — окрашенные, b — неокрашенные.\n\n1-е скрещивание:\nP₁: ♀ AB // AB × ♂ ab // ab  →  F₁: 100% AB // ab (гладкие окрашенные)\n\n2-е скрещивание (анализирующее):\nP₂: ♀ AB // ab (гладкие окрашенные)  ×  ♂ ab // ab (морщинистые неокрашенные)\nG₂: ♀ некросс.: AB, ab; кросс.: Ab, aB   |   ♂ ab\nFₐ:\n• AB // ab — гладкие окрашенные (415, некросс.)\n• ab // ab — морщинистые неокрашенные (405, некросс.)\n• Ab // ab — гладкие неокрашенные (92, кросс.)\n• aB // ab — морщинистые окрашенные (88, кросс.)",
+          answer: "Гены A и B сцеплены в одной хромосоме (AB // ab). Расщепление на 2 большие и 2 малые группы объясняется неполным сцеплением и кроссинговером. Расстояние между генами: (92 + 88) / 1000 × 100% = 18 морганид."
+        }
+      },
+      {
+        id: "p5",
+        badge: "Задача 5 из 10 · Летальный аллель (гибель гомозигот)",
+        title: "Жёлтая окраска и длина шерсти у мышей",
+        condition: "У мышей жёлтая окраска шерсти (A) доминирует над серой (a), но доминантные гомозиготы (AA) погибают на эмбриональной стадии. Нормальная длина шерсти (B) доминирует над длинной (b); гены окраски и длины шерсти находятся в разных аутосомах. Скрестили двух дигетерозиготных жёлтых мышей с нормальной длиной шерсти.",
+        steps: [
+          {
+            id: "p5_s1",
+            label: "1. Выберите генотипы родителей (P):",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "p_ok", t: "♀ AaBb × ♂ AaBb" },
+              { v: "p_w1", t: "♀ AABB × ♂ aabb" },
+              { v: "p_w2", t: "♀ AABb × ♂ AaBB" },
+              { v: "p_w3", t: "♀ aaBb × ♂ AaBb" }
+            ],
+            correct: "p_ok",
+            hint: "Все взрослые жёлтые мыши обязательно гетерозиготны по окраске (Aa), а по условию родители дигетерозиготны: AaBb × AaBb."
+          },
+          {
+            id: "p5_s2",
+            label: "2. Какая доля всех образовавшихся зигот погибнет на эмбриональной стадии?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "25", t: "25% (4/16 — все гомозиготы AA__)" },
+              { v: "50", t: "50% (8/16)" },
+              { v: "6.25", t: "6,25% (1/16 — только AABB)" },
+              { v: "75", t: "75% (12/16)" }
+            ],
+            correct: "25",
+            hint: "При скрещивании Aa × Aa образуется 1/4 (25%) гомозигот AA независимо от гена B (AABB, 2 AABb, AAbb — 4 из 16)."
+          },
+          {
+            id: "p5_s3",
+            label: "3. Какое расщепление по фенотипу будет среди ВЫЖИВШИХ мышат?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "6321", t: "6 : 3 : 2 : 1" },
+              { v: "9331", t: "9 : 3 : 3 : 1" },
+              { v: "31", t: "3 : 1" },
+              { v: "21", t: "2 : 1" }
+            ],
+            correct: "6321",
+            hint: "Из 16 комбинаций погибают 3 AAB_ и 1 AAbb. Остаются: 6 AaB_ (жёлтые норм.) : 3 aaB_ (серые норм.) : 2 Aabb (жёлтые длин.) : 1 aabb (серые длин.)."
+          },
+          {
+            id: "p5_s4",
+            label: "4. Какова доля серых длинношёрстных мышат (aabb) среди ВЫЖИВШИХ потомков?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "1_12", t: "1/12 (≈ 8,3%)" },
+              { v: "1_16", t: "1/16 (6,25%)" },
+              { v: "1_4", t: "1/4 (25%)" },
+              { v: "1_3", t: "1/3 (33,3%)" }
+            ],
+            correct: "1_12",
+            hint: "Среди 12 выживших фенотипических частей генотип aabb составляет ровно 1 часть — то есть 1/12."
+          }
+        ],
+        solution: {
+          scheme: "Дано: A — жёлтая окраска (AA — леталь), a — серая; B — нормальная шерсть, b — длинная.\n\nP: ♀ AaBb (жёлтая, норм. шерсть)  ×  ♂ AaBb (жёлтый, норм. шерсть)\nG: AB, Ab, aB, ab (у обоих родителей)\n\nF₁ (16 комбинаций):\n• Погибают эмбрионы AA__ (4/16): 1 AABB, 2 AABb, 1 AAbb.\n• Выживают (12/16):\n  6 AaB_ (2 AaBB, 4 AaBb) — жёлтые с норм. шерстью\n  3 aaB_ (1 aaBB, 2 aaBb) — серые с норм. шерстью\n  2 Aabb                  — жёлтые длинношёрстные\n  1 aabb                  — серые длинношёрстные",
+          answer: "Из-за гибели всех доминантных гомозигот AA (25% зигот) среди выживших потомков наблюдается расщепление 6 : 3 : 2 : 1. Доля серых длинношёрстных мышат (aabb) среди выживших равна 1/12."
+        }
+      },
+      {
+        id: "p6",
+        badge: "Задача 6 из 10 · Группы крови АВ0 + X-сцепление",
+        title: "Группы крови и гемофилия в семье",
+        condition: "Здоровая женщина со II группой крови, отец которой имел I группу крови и страдал гемофилией, вышла замуж за здорового мужчину с III группой крови, мать которого имела I группу крови. Определите генотипы родителей и вероятность рождения ребёнка с IV группой крови, больного гемофилией.",
+        steps: [
+          {
+            id: "p6_s1",
+            label: "1. Определите генотип женщины (♀):",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "w_ok", t: "Iᴬi⁰ XᴴXʰ" },
+              { v: "w_w1", t: "IᴬIᴬ XᴴXᴴ" },
+              { v: "w_w2", t: "Iᴬi⁰ XᴴXᴴ" },
+              { v: "w_w3", t: "IᴬIᴮ XᴴXʰ" }
+            ],
+            correct: "w_ok",
+            hint: "От отца с I группой (i⁰i⁰) и гемофилией (XʰY) женщина обязательно унаследовала i⁰ и Xʰ, а сама она здорова и имеет II группу → Iᴬi⁰ XᴴXʰ."
+          },
+          {
+            id: "p6_s2",
+            label: "2. Определите генотип мужчины (♂):",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "m_ok", t: "Iᴮi⁰ XᴴY" },
+              { v: "m_w1", t: "IᴮIᴮ XᴴY" },
+              { v: "m_w2", t: "Iᴮi⁰ XʰY" },
+              { v: "m_w3", t: "Iᴬi⁰ XᴴY" }
+            ],
+            correct: "m_ok",
+            hint: "У матери мужчины была I группа (i⁰i⁰), значит он гетерозиготен по III группе (Iᴮi⁰), а по гемофилии здоров (XᴴY)."
+          },
+          {
+            id: "p6_s3",
+            label: "3. Какие группы крови возможны у детей в этом браке?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "all4", t: "Все четыре (I, II, III и IV) с равной вероятностью по 25%" },
+              { v: "only23", t: "Только II и III группы крови" },
+              { v: "only4", t: "Только IV группа крови (100%)" },
+              { v: "only14", t: "Только I и IV группы крови" }
+            ],
+            correct: "all4",
+            hint: "Iᴬi⁰ × Iᴮi⁰ → 25% IᴬIᴮ (IV), 25% Iᴬi⁰ (II), 25% Iᴮi⁰ (III), 25% i⁰i⁰ (I)."
+          },
+          {
+            id: "p6_s4",
+            label: "4. Какова вероятность рождения ребёнка с IV группой крови и гемофилией?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "6.25", t: "6,25% (1/16 — только мальчик IᴬIᴮ XʰY)" },
+              { v: "12.5", t: "12,5% (2/16)" },
+              { v: "25", t: "25% (4/16)" },
+              { v: "0", t: "0% (невозможно)" }
+            ],
+            correct: "6.25",
+            hint: "Вероятность IV группы (IᴬIᴮ) = 1/4, вероятность больного гемофилией (XʰY) = 1/4. Произведение: 1/4 × 1/4 = 1/16 = 6,25%."
+          }
+        ],
+        solution: {
+          scheme: "Дано: Iᴬ, Iᴮ, i⁰ — аллели групп крови; Xᴴ — норм. свёртываемость, Xʰ — гемофилия.\n\nP: ♀ Iᴬi⁰ XᴴXʰ (II гр., здорова)  ×  ♂ Iᴮi⁰ XᴴY (III гр., здоров)\nG: ♀ IᴬXᴴ, IᴬXʰ, i⁰Xᴴ, i⁰Xʰ   |   ♂ IᴮXᴴ, IᴮY, i⁰Xᴴ, i⁰Y\n\nF₁ (16 комбинаций):\n• По группам крови: 4 IV (IᴬIᴮ), 4 II (Iᴬi⁰), 4 III (Iᴮi⁰), 4 I (i⁰i⁰).\n• Из 4 детей с IV группой крови:\n  IᴬIᴮ XᴴXᴴ (девочка, здорова)\n  IᴬIᴮ XᴴXʰ (девочка, здорова, носительница)\n  IᴬIᴮ XᴴY  (мальчик, здоров)\n  IᴬIᴮ XʰY  (мальчик, гемофилия) ← 1/16 = 6,25%",
+          answer: "Генотипы родителей: ♀ Iᴬi⁰XᴴXʰ и ♂ Iᴮi⁰XᴴY. Вероятность рождения ребёнка с IV группой крови и гемофилией (мальчика IᴬIᴮXʰY) составляет 1/16, или 6,25%."
+        }
+      },
+      {
+        id: "p7",
+        badge: "Задача 7 из 10 · Комплементарность",
+        title: "Врождённая глухота и нормальный слух у человека",
+        condition: "У человека нормальный слух развивается только при одновременном наличии двух доминантных неаллельных генов A и B (один отвечает за развитие улитки, другой — слухового нерва). При отсутствии хотя бы одного из них (A_bb, aaB_, aabb) человек рождается глухим. В брак вступили два глухих родителя с гомозиготными генотипами AAbb и aaBB. Их слышащий сын женился на женщине с таким же генотипом.",
+        steps: [
+          {
+            id: "p7_s1",
+            label: "1. Какими будут генотипы и фенотипы всех детей в первом браке (AAbb × aaBB)?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "f1_ok", t: "100% AaBb — все дети с нормальным слухом" },
+              { v: "f1_w1", t: "100% aabb — все дети глухие" },
+              { v: "f1_w2", t: "50% слышащих и 50% глухих" },
+              { v: "f1_w3", t: "75% слышащих и 25% глухих" }
+            ],
+            correct: "f1_ok",
+            hint: "Гаметы Ab и aB объединяются в генотип AaBb, где есть оба доминантных гена A и B → 100% нормальный слух."
+          },
+          {
+            id: "p7_s2",
+            label: "2. Как называется тип взаимодействия генов, объясняющий рождение слышащих детей у глухих родителей?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "comp", t: "Комплементарность (взаимодополнение неаллельных генов)" },
+              { v: "epi", t: "Эпистаз (подавление одного гена другим)" },
+              { v: "poly", t: "Полимерия (суммирование количественного признака)" },
+              { v: "pleio", t: "Плейотропия (множественное действие одного гена)" }
+            ],
+            correct: "comp",
+            hint: "Два разных неаллельных гена взаимно дополняют друг друга для формирования нового признака (нормального слуха)."
+          },
+          {
+            id: "p7_s3",
+            label: "3. Какое расщепление по фенотипу ожидается во втором браке (AaBb × AaBb)?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "9_7", t: "9 слышащих : 7 глухих" },
+              { v: "9_3_3_1", t: "9 : 3 : 3 : 1" },
+              { v: "15_1", t: "15 слышащих : 1 глухой" },
+              { v: "13_3", t: "13 слышащих : 3 глухих" }
+            ],
+            correct: "9_7",
+            hint: "9 комбинаций A_B_ имеют нормальный слух, а 3 A_bb + 3 aaB_ + 1 aabb = 7 комбинаций приводят к глухоте."
+          },
+          {
+            id: "p7_s4",
+            label: "4. Какова вероятность рождения глухого ребёнка во втором браке?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "43.75", t: "43,75% (7/16)" },
+              { v: "56.25", t: "56,25% (9/16)" },
+              { v: "25", t: "25% (4/16)" },
+              { v: "6.25", t: "6,25% (1/16)" }
+            ],
+            correct: "43.75",
+            hint: "7/16 = 0,4375 = 43,75%."
+          }
+        ],
+        solution: {
+          scheme: "Дано: A_B_ — нормальный слух; A_bb, aaB_, aabb — врождённая глухота.\n\n1-й брак:\nP₁: ♀ AAbb (глухая)  ×  ♂ aaBB (глухой)\nG₁: ♀ Ab   |   ♂ aB\nF₁: 100% AaBb (нормальный слух)\n\n2-й брак:\nP₂: ♀ AaBb (норм. слух)  ×  ♂ AaBb (норм. слух)\nG₂: AB, Ab, aB, ab (у обоих родителей)\nF₂ (16 комбинаций):\n• 9 A_B_ — нормальный слух (56,25%)\n• 3 A_bb + 3 aaB_ + 1 aabb = 7 — врождённая глухота (43,75%)",
+          answer: "В первом браке рождаются 100% слышащих детей (AaBb) благодаря комплементарному взаимодействию неаллельных генов. Во втором браке расщепление составит 9 : 7, вероятность рождения глухого ребёнка — 7/16 (43,75%)."
+        }
+      },
+      {
+        id: "p8",
+        badge: "Задача 8 из 10 · Доминантный эпистаз",
+        title: "Белое и окрашенное оперение у кур (ген-ингибитор)",
+        condition: "У кур ген C определяет синтез пигмента (окрашенное оперение), а рецессивный аллель c — отсутствие пигмента (белое). Неаллельный доминантный ген-ингибитор I полностью подавляет проявление гена C, поэтому птицы с генотипами I_C_, I_cc и iicc имеют белое оперение, а окрашенными бывают только iiC_. Скрестили белых кур породы леггорн (IICC) с белыми курами породы виандот (iicc), а затем гибридов F₁ скрестили между собой.",
+        steps: [
+          {
+            id: "p8_s1",
+            label: "1. Какую окраску оперения будут иметь все гибриды F₁ (IiCc)?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "white", t: "100% белое оперение (ген I подавляет проявление гена C)" },
+              { v: "color", t: "100% окрашенное оперение" },
+              { v: "half", t: "50% белых и 50% окрашенных" }
+            ],
+            correct: "white",
+            hint: "У дигетерозигот IiCc присутствует доминантный ген-ингибитор I, который блокирует окраску."
+          },
+          {
+            id: "p8_s2",
+            label: "2. Как называется такой тип взаимодействия неаллельных генов?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "epi", t: "Доминантный эпистаз" },
+              { v: "comp", t: "Комплементарность" },
+              { v: "codom", t: "Кодоминирование" },
+              { v: "poly", t: "Полимерия" }
+            ],
+            correct: "epi",
+            hint: "Подавление одного неаллельного гена доминантным аллелем другого гена называется доминантным эпистазом."
+          },
+          {
+            id: "p8_s3",
+            label: "3. Какое расщепление по фенотипу получится в F₂ (IiCc × IiCc)?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "13_3", t: "13 белых : 3 окрашенных" },
+              { v: "9_7", t: "9 белых : 7 окрашенных" },
+              { v: "15_1", t: "15 белых : 1 окрашенный" },
+              { v: "3_1", t: "3 белых : 1 окрашенный" }
+            ],
+            correct: "13_3",
+            hint: "Белые: 9 I_C_ + 3 I_cc + 1 iicc = 13 частей. Окрашенные: 3 iiC_ (1 iiCC и 2 iiCc)."
+          },
+          {
+            id: "p8_s4",
+            label: "4. Какие генотипы имеют окрашенные куры в F₂?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "iiC", t: "iiCC и iiCc" },
+              { v: "IICC", t: "IICC и IiCc" },
+              { v: "iicc", t: "Только iicc" },
+              { v: "IIcc", t: "IIcc и Iicc" }
+            ],
+            correct: "iiC",
+            hint: "Окраска проявляется только при отсутствии ингибитора (ii) и наличии гена пигмента (C_) → iiCC и iiCc."
+          }
+        ],
+        solution: {
+          scheme: "Дано: C — пигмент, c — отсутствие пигмента; I — ингибитор окраски, i — отсутствие ингибитора.\n\n1-е скрещивание:\nP₁: ♀ IICC (белая)  ×  ♂ iicc (белый)\nG₁: ♀ IC   |   ♂ ic\nF₁: 100% IiCc (белые)\n\n2-е скрещивание:\nP₂: ♀ IiCc (белая)  ×  ♂ IiCc (белый)\nG₂: IC, Ic, iC, ic (у обоих родителей)\nF₂ (16 комбинаций):\n• 9 I_C_ + 3 I_cc + 1 iicc = 13 — белые (81,25%)\n• 3 iiC_ (1 iiCC, 2 iiCc)  = 3  — окрашенные (18,75%)",
+          answer: "В F₁ все куры белые (IiCc), а в F₂ происходит расщепление 13 белых : 3 окрашенных (генотипы iiCC и iiCc) по типу доминантного эпистаза."
+        }
+      },
+      {
+        id: "p9",
+        badge: "Задача 9 из 10 · Голандрическое (Y-сцепленное) наследование",
+        title: "Гипертрихоз ушной раковины и полидактилия",
+        condition: "У человека полидактилия (шестипалость, A) наследуется аутосомно-доминантно, а нормальная пятипалая кисть (a) — рецессивно. Гипертрихоз края ушной раковины (Yᴴ) — голандрический признак, ген которого локализован в негомологичном участке Y-хромосомы. В брак вступили пятипалая женщина без гипертрихоза и гетерозиготный шестипалый мужчина с гипертрихозом.",
+        steps: [
+          {
+            id: "p9_s1",
+            label: "1. Выберите правильные генотипы родителей (P):",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "p_ok", t: "♀ aa XX  ×  ♂ Aa XYᴴ" },
+              { v: "p_w1", t: "♀ Aa XX  ×  ♂ aa XYᴴ" },
+              { v: "p_w2", t: "♀ aa XᴴX  ×  ♂ Aa XY" },
+              { v: "p_w3", t: "♀ aa XX  ×  ♂ AA XYᴴ" }
+            ],
+            correct: "p_ok",
+            hint: "Женщина пятипалая (aa) и не имеет Y-хромосомы (XX). Мужчина гетерозиготен по полидактилии (Aa) и несёт Yᴴ."
+          },
+          {
+            id: "p9_s2",
+            label: "2. Какая доля сыновей в этой семье унаследует гипертрихоз ушной раковины?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "100", t: "100% всех сыновей (каждый сын получает Yᴴ от отца)" },
+              { v: "50", t: "50% сыновей" },
+              { v: "25", t: "25% сыновей" },
+              { v: "0", t: "0% сыновей" }
+            ],
+            correct: "100",
+            hint: "Голандрические признаки передаются строго от отца всем его сыновьям без исключения."
+          },
+          {
+            id: "p9_s3",
+            label: "3. Может ли гипертрихоз проявиться у дочерей в этой семье?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "no", t: "Нет (0%), так как дочери получают от отца X-хромосому, а не Y" },
+              { v: "yes50", t: "Да, у 50% дочерей" },
+              { v: "yes100", t: "Да, у всех дочерей" }
+            ],
+            correct: "no",
+            hint: "Y-хромосома есть только у мужчин, поэтому дочери не могут унаследовать голандрический признак."
+          },
+          {
+            id: "p9_s4",
+            label: "4. Какова вероятность рождения пятипалого ребёнка без гипертрихоза среди всех детей?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "25", t: "25% (1/4 — только девочка aa XX)" },
+              { v: "50", t: "50% (2/4)" },
+              { v: "75", t: "75% (3/4)" },
+              { v: "12.5", t: "12,5% (1/8)" }
+            ],
+            correct: "25",
+            hint: "Вероятность пятипалости (aa) = 1/2, вероятность рождения девочки без гипертрихоза (XX) = 1/2. Итого: 1/2 × 1/2 = 1/4 = 25%."
+          }
+        ],
+        solution: {
+          scheme: "Дано: A — полидактилия, a — пятипалость; Yᴴ — гипертрихоз ушной раковины.\n\nP: ♀ aa XX (пятипалая, без гипертрихоза)  ×  ♂ Aa XYᴴ (шестипалый, гипертрихоз)\nG: ♀ aX   |   ♂ AX, AYᴴ, aX, aYᴴ\n\nF₁ (4 равновероятных класса по 25%):\n• Aa XX  — девочка, шестипалая, без гипертрихоза (25%)\n• aa XX  — девочка, пятипалая, без гипертрихоза (25%) ← искомый класс!\n• Aa XYᴴ — мальчик, шестипалый, с гипертрихозом (25%)\n• aa XYᴴ — мальчик, пятипалый, с гипертрихозом (25%)",
+          answer: "Гипертрихоз унаследуют 100% сыновей и 0% дочерей. Вероятность рождения пятипалого ребёнка без гипертрихоза (девочки aa XX) составляет 25%."
+        }
+      },
+      {
+        id: "p10",
+        badge: "Задача 10 из 10 · Неполное доминирование в X-хромосоме",
+        title: "Черепаховая окраска и длина шерсти у кошек",
+        condition: "У кошек ген окраски шерсти сцеплен с X-хромосомой: Xᴮ определяет чёрную окраску, Xᵇ — рыжую, а гетерозиготы XᴮXᵇ имеют черепаховую (трёхцветную) окраску. Короткая шерсть (A) доминирует над длинной (a) и наследуется аутосомно. Скрестили короткошёрстную черепаховую кошку, мать которой была длинношёрстной, с длинношёрстным рыжим котом.",
+        steps: [
+          {
+            id: "p10_s1",
+            label: "1. Выберите генотипы родителей (P):",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "p_ok", t: "♀ Aa XᴮXᵇ  ×  ♂ aa XᵇY" },
+              { v: "p_w1", t: "♀ AA XᴮXᵇ  ×  ♂ aa XᴮY" },
+              { v: "p_w2", t: "♀ Aa XᴮXᴮ  ×  ♂ Aa XᵇY" },
+              { v: "p_w3", t: "♀ aa XᴮXᵇ  ×  ♂ Aa XᵇY" }
+            ],
+            correct: "p_ok",
+            hint: "Кошка короткошёрстная, но от длинношёрстной матери (aa) получила ген a → Aa; черепаховая → XᴮXᵇ. Кот длинношёрстный (aa) и рыжий (XᵇY)."
+          },
+          {
+            id: "p10_s2",
+            label: "2. Почему в норме черепаховая окраска бывает только у кошек, но не у котов?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "xy", t: "У котов только одна X-хромосома (XY), поэтому они не могут быть гетерозиготами XᴮXᵇ" },
+              { v: "y_block", t: "Y-хромосома разрушает чёрный пигмент" },
+              { v: "lethal", t: "Черепаховые коты всегда погибают до рождения" },
+              { v: "auto", t: "Ген черепаховой окраски находится в митохондриях" }
+            ],
+            correct: "xy",
+            hint: "Для черепаховой окраски нужны одновременно оба аллеля — Xᴮ и Xᵇ, а значит две X-хромосомы."
+          },
+          {
+            id: "p10_s3",
+            label: "3. Какого пола будут ВСЕ чёрные котята в этом помёте?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "males", t: "Только коты (Aa XᴮY и aa XᴮY)" },
+              { v: "females", t: "Только кошки (XᴮXᴮ)" },
+              { v: "both", t: "Поровну коты и кошки" }
+            ],
+            correct: "males",
+            hint: "Все дочери получают от рыжего отца Xᵇ, поэтому могут быть только черепаховыми (XᴮXᵇ) или рыжими (XᵇXᵇ). Чёрными (XᴮY) будут только сыновья."
+          },
+          {
+            id: "p10_s4",
+            label: "4. Какова вероятность рождения длинношёрстного чёрного котёнка (aa XᴮY)?",
+            options: [
+              { v: "", t: "— выберите вариант —" },
+              { v: "12.5", t: "12,5% (1/8)" },
+              { v: "25", t: "25% (1/4)" },
+              { v: "50", t: "50% (1/2)" },
+              { v: "6.25", t: "6,25% (1/16)" }
+            ],
+            correct: "12.5",
+            hint: "Вероятность длинной шерсти (aa) = 1/2, вероятность чёрного кота (XᴮY) = 1/4. Итого: 1/2 × 1/4 = 1/8 = 12,5%."
+          }
+        ],
+        solution: {
+          scheme: "Дано: A — короткая шерсть, a — длинная; Xᴮ — чёрная окраска, Xᵇ — рыжая, XᴮXᵇ — черепаховая.\n\nP: ♀ Aa XᴮXᵇ (коротк., черепаховая)  ×  ♂ aa XᵇY (длин., рыжий)\nG: ♀ AXᴮ, AXᵇ, aXᴮ, aXᵇ   |   ♂ aXᵇ, aY\n\nF₁ (8 равновероятных комбинаций по 12,5%):\n• Кошки: Aa XᴮXᵇ (коротк. черепах.), aa XᴮXᵇ (длин. черепах.), Aa XᵇXᵇ (коротк. рыжая), aa XᵇXᵇ (длин. рыжая)\n• Коты:  Aa XᴮY (коротк. чёрный), aa XᴮY (длин. чёрный ← 1/8 = 12,5%), Aa XᵇY (коротк. рыжий), aa XᵇY (длин. рыжий)",
+          answer: "Генотипы родителей: ♀ Aa XᴮXᵇ и ♂ aa XᵇY. Все чёрные котята в помёте — коты; вероятность рождения длинношёрстного чёрного котёнка (aa XᴮY) равна 1/8 (12,5%)."
+        }
+      }
+    ];
+
+    const practiceContainer = document.getElementById('practice-container');
+    const surnameInput = document.getElementById('student-surname');
+    const studentBar = document.getElementById('student-bar');
+    const trackerName = document.getElementById('tracker-name');
+    const trackerTasks = document.getElementById('tracker-tasks');
+    const trackerSteps = document.getElementById('tracker-steps');
+
+    const practiceScores = {};
+
+    // Restore saved surname if available
+    try {
+      const savedSurname = localStorage.getItem('genetics_student_surname');
+      if (savedSurname) {
+        surnameInput.value = savedSurname;
+        trackerName.textContent = savedSurname;
+      }
+    } catch (e) {}
+
+    surnameInput.addEventListener('input', () => {
+      const val = surnameInput.value.trim();
+      trackerName.textContent = val || 'не указан';
+      if (val.length >= 2) {
+        studentBar.classList.remove('has-error');
+        try { localStorage.setItem('genetics_student_surname', val); } catch (e) {}
+      }
+    });
+
+    function updatePracticeTracker() {
+      const solvedIds = Object.keys(practiceScores);
+      const totalCorrect = solvedIds.reduce((sum, id) => sum + practiceScores[id], 0);
+      const totalSteps = PRACTICE_TASKS.reduce((sum, t) => sum + t.steps.length, 0);
+      trackerTasks.textContent = `${solvedIds.length} / ${PRACTICE_TASKS.length}`;
+      trackerSteps.textContent = `${totalCorrect} / ${totalSteps}`;
+    }
+
+    PRACTICE_TASKS.forEach(task => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.id = 'card-' + task.id;
+
+      let stepsHtml = '';
+      task.steps.forEach(st => {
+        const optsHtml = st.options.map(o => `<option value="${o.v}">${o.t}</option>`).join('');
+        stepsHtml += `
+          <div class="practice-step" id="wrap-${st.id}">
+            <label for="${st.id}">${st.label}</label>
+            <select id="${st.id}">${optsHtml}</select>
+            <div class="step-feedback" id="fb-${st.id}"></div>
+          </div>
+        `;
+      });
+
+      card.innerHTML = `
+        <div class="card-header">
+          <h3>${task.title}</h3>
+          <span class="badge">${task.badge}</span>
+        </div>
+        <div class="task-condition">${task.condition}</div>
+        ${stepsHtml}
+        <div class="task-actions">
+          <button class="btn btn-primary check-practice-btn" data-task="${task.id}">Готово</button>
+          <button class="btn btn-secondary reset-practice-btn" data-task="${task.id}">Сбросить</button>
+        </div>
+        <div class="task-result-banner" id="res-${task.id}"></div>
+        <div class="solution-box" id="sol-${task.id}">
+          <h4>Полная схема решения (эталон ФИПИ):</h4>
+          <div class="scheme-pre">${task.solution.scheme}</div>
+          <h4>Ответ:</h4>
+          <p>${task.solution.answer}</p>
+        </div>
+      `;
+      practiceContainer.appendChild(card);
+    });
+
+    practiceContainer.addEventListener('click', e => {
+      if (e.target.classList.contains('check-practice-btn')) {
+        const tid = e.target.dataset.task;
+        const banner = document.getElementById('res-' + tid);
+        const surname = surnameInput.value.trim();
+
+        if (surname.length < 2) {
+          studentBar.classList.add('has-error');
+          banner.classList.add('show');
+          banner.style.background = 'var(--err-bg)';
+          banner.style.borderColor = 'var(--err-border)';
+          banner.style.color = 'var(--err-text)';
+          banner.textContent = '⚠ Сначала введите вашу фамилию в поле вверху раздела «Практикум», затем нажмите «Готово».';
+          studentBar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => surnameInput.focus(), 350);
+          return;
+        }
+
+        studentBar.classList.remove('has-error');
+        trackerName.textContent = surname;
+        try { localStorage.setItem('genetics_student_surname', surname); } catch (err) {}
+
+        const task = PRACTICE_TASKS.find(t => t.id === tid);
+        let correctCount = 0;
+
+        task.steps.forEach(st => {
+          const sel = document.getElementById(st.id);
+          const wrap = document.getElementById('wrap-' + st.id);
+          const fb = document.getElementById('fb-' + st.id);
+          wrap.classList.remove('is-correct', 'is-wrong');
+
+          const rightObj = st.options.find(o => o.v === st.correct);
+          if (sel.value === st.correct) {
+            correctCount++;
+            wrap.classList.add('is-correct');
+            fb.textContent = '✓ Верно! ' + st.hint;
+          } else {
+            wrap.classList.add('is-wrong');
+            const chosenText = sel.value === '' ? 'Ответ не выбран' : 'Неверно';
+            fb.textContent = `✕ ${chosenText}. Правильный ответ: «${rightObj.t}». Пояснение: ${st.hint}`;
+          }
+        });
+
+        practiceScores[tid] = correctCount;
+        updatePracticeTracker();
+
+        const total = task.steps.length;
+        banner.classList.add('show');
+        if (correctCount === total) {
+          banner.style.background = 'var(--ok-bg)';
+          banner.style.borderColor = 'var(--ok-border)';
+          banner.style.color = 'var(--ok-text)';
+          banner.textContent = `${surname}, отлично! Правильно: ${correctCount} из ${total}. Ниже открыт полный эталонный ответ для сверки оформления.`;
+        } else {
+          banner.style.background = 'var(--err-bg)';
+          banner.style.borderColor = 'var(--err-border)';
+          banner.style.color = 'var(--err-text)';
+          banner.textContent = `${surname}, результат: ${correctCount} из ${total}. Проверьте выделенные ошибки и изучите эталонный разбор ниже.`;
+        }
+
+        document.getElementById('sol-' + tid).classList.add('open');
+      }
+
+      if (e.target.classList.contains('reset-practice-btn')) {
+        const tid = e.target.dataset.task;
+        const task = PRACTICE_TASKS.find(t => t.id === tid);
+        task.steps.forEach(st => {
+          document.getElementById(st.id).value = '';
+          const wrap = document.getElementById('wrap-' + st.id);
+          wrap.classList.remove('is-correct', 'is-wrong');
+          document.getElementById('fb-' + st.id).textContent = '';
+        });
+        delete practiceScores[tid];
+        updatePracticeTracker();
+        const banner = document.getElementById('res-' + tid);
+        banner.classList.remove('show');
+        document.getElementById('sol-' + tid).classList.remove('open');
+      }
+    });
+
+    /* ============================================================
+       DATA: 30 QUIZ QUESTIONS (2 PER EACH OF 15 POSTER CARDS)
+    ============================================================ */
+    const QUIZ_DATA = [
+      // Card 1: Символы и обозначения (sec1)
+      {
+        sec: "sec1", card: "1.1 Символы и обозначения",
+        q: "Что в генетических схемах обозначают символы P и Fₐ?",
+        opts: [
+          "P — родительские особи, Fₐ — потомство от анализирующего скрещивания",
+          "P — потомство, Fₐ — фенотип материнской особи",
+          "P — половые клетки (гаметы), Fₐ — гибриды первого поколения",
+          "P — популяцию, Fₐ — частоту доминантного аллеля"
+        ],
+        ans: 0,
+        exp: "P (Parentes) — родители, а Fₐ — потомство, полученное в результате анализирующего скрещивания."
+      },
+      {
+        sec: "sec1", card: "1.1 Символы и обозначения",
+        q: "Как в родословной (генеалогическом методе) обозначают женщину, являющуюся носителем изучаемого признака (проявляющую его)?",
+        opts: [
+          "Незакрашенный квадрат (□)",
+          "Закрашенный круг (●)",
+          "Закрашенный квадрат (■)",
+          "Незакрашенный ромб (◇)"
+        ],
+        ans: 1,
+        exp: "Круг обозначает женщину, квадрат — мужчину; закрашенная фигура указывает на наличие исследуемого признака."
+      },
+      // Card 2: Определение (sec1)
+      {
+        sec: "sec1", card: "1.2 Определение",
+        q: "Чем геном отличается от генотипа организма?",
+        opts: [
+          "Геном — это совокупность генов гаплоидного набора хромосом, а генотип — диплоидного",
+          "Геном — это внешние признаки, а генотип — внутренние",
+          "Геном есть только у бактерий, а генотип — только у животных",
+          "Ничем, это полные синонимы"
+        ],
+        ans: 0,
+        exp: "Геном — совокупность генов одинарного (гаплоидного) набора хромосом вида, генотип — совокупность всех генов конкретной диплоидной особи."
+      },
+      {
+        sec: "sec1", card: "1.2 Определение",
+        q: "Как называют строго определённое место расположения гена в хромосоме?",
+        opts: ["Аллель", "Локус", "Кариотип", "Кодон"],
+        ans: 1,
+        exp: "Локус — конкретный участок (место) хромосомы, в котором расположен данный ген."
+      },
+      // Card 3: Основные методы генетики (sec1)
+      {
+        sec: "sec1", card: "1.3 Основные методы генетики",
+        q: "Какой метод генетики позволяет выявить хромосомные и геномные мутации (например, синдром Дауна) путём изучения кариотипа под микроскопом?",
+        opts: [
+          "Биохимический",
+          "Близнецовый",
+          "Цитогенетический",
+          "Гибридологический"
+        ],
+        ans: 2,
+        exp: "Цитогенетический метод исследует число, форму и структуру хромосом на стадии метафазы митоза."
+      },
+      {
+        sec: "sec1", card: "1.3 Основные методы генетики",
+        q: "Какой метод применяют для оценки доли влияния наследственности и факторов внешней среды на развитие признака у человека?",
+        opts: [
+          "Близнецовый метод",
+          "Гибридологический метод",
+          "Метод полиплоидизации",
+          "Метод рекомбинантных плазмид"
+        ],
+        ans: 0,
+        exp: "Сравнение однояйцевых (генетически идентичных) и разнояйцевых близнецов позволяет оценить вклад среды и генотипа."
+      },
+      // Card 4: Грегор Мендель (sec2)
+      {
+        sec: "sec2", card: "2.1 Грегор Мендель",
+        q: "В чём суть гипотезы чистоты гамет, выдвинутой Грегором Менделем?",
+        opts: [
+          "В гаметах отсутствуют хромосомы и ДНК",
+          "При образовании гамет аллели одной пары не сливаются, и в каждую гамету попадает только один аллель из пары",
+          "В гаметы попадают только доминантные аллели",
+          "Гаметы всегда имеют диплоидный набор хромосом"
+        ],
+        ans: 1,
+        exp: "Каждая гамета «чиста» в том смысле, что несёт лишь один наследственный фактор (аллель) из каждой пары."
+      },
+      {
+        sec: "sec2", card: "2.1 Грегор Мендель",
+        q: "Какой год считается официальной датой рождения генетики как науки (год переоткрытия законов Менделя де Фризом, Корренсом и Чермаком)?",
+        opts: ["1859 год", "1865 год", "1900 год", "1953 год"],
+        ans: 2,
+        exp: "Мендель опубликовал труд в 1865 г., но лишь в 1900 г. его законы независимо переоткрыли три ботаника — это год рождения генетики."
+      },
+      // Card 5: Томас Морган (sec2)
+      {
+        sec: "sec2", card: "2.2 Томас Морган",
+        q: "На каком модельном объекте Томас Морган и его школа доказали хромосомную теорию наследственности?",
+        opts: [
+          "Горох посевной (Pisum sativum)",
+          "Плодовая мушка дрозофила (Drosophila melanogaster)",
+          "Кишечная палочка (Escherichia coli)",
+          "Домовая мышь (Mus musculus)"
+        ],
+        ans: 1,
+        exp: "Дрозофила имеет всего 4 пары хромосом, быстро размножается и обладает множеством чётких мутаций."
+      },
+      {
+        sec: "sec2", card: "2.2 Томас Морган",
+        q: "Какое из утверждений является положением хромосомной теории наследственности Т. Моргана?",
+        opts: [
+          "Гены расположены в хромосомах хаотично и в несколько слоёв",
+          "Гены в хромосоме расположены линейно, а число групп сцепления равно гаплоидному набору хромосом",
+          "Частота кроссинговера обратно пропорциональна расстоянию между генами",
+          "Все гены организма наследуются строго независимо друг от друга"
+        ],
+        ans: 1,
+        exp: "По хромосомной теории гены лежат в хромосомах линейно, а число групп сцепления равно гаплоидному набору (n)."
+      },
+      // Card 6: Уотсон и Крик (sec2)
+      {
+        sec: "sec2", card: "2.3 Уотсон и Крик",
+        q: "Какие азотистые основания соединяются водородными связями в двойной спирали ДНК по принципу комплементарности?",
+        opts: [
+          "Аденин с гуанином (2 связи), тимин с цитозином (3 связи)",
+          "Аденин с урацилом (2 связи), гуанин с цитозином (3 связи)",
+          "Аденин с тимином (2 связи), гуанин с цитозином (3 связи)",
+          "Аденин с цитозином (3 связи), тимин с гуанином (2 связи)"
+        ],
+        ans: 2,
+        exp: "В ДНК А = Т (2 водородные связи) и Г ≡ Ц (3 водородные связи). Урацил встречается в РНК."
+      },
+      {
+        sec: "sec2", card: "2.3 Уотсон и Крик",
+        q: "Чья рентгенограмма («Фотография 51») сыграла решающую роль в создании модели двойной спирали ДНК Уотсоном и Криком в 1953 году?",
+        opts: [
+          "Розалинд Франклин",
+          "Барбары Мак-Клинток",
+          "Эрвина Чаргаффа",
+          "Николая Вавилова"
+        ],
+        ans: 0,
+        exp: "Рентгеноструктурные снимки Розалинд Франклин и Мориса Уилкинса подтвердили спиральное строение ДНК."
+      },
+      // Card 7: Моногибридное скрещивание (sec3)
+      {
+        sec: "sec3", card: "3.1 Моногибридное скрещивание",
+        q: "Какое расщепление по генотипу и фенотипу наблюдается в F₂ при скрещивании двух моногетерозигот (Aa × Aa) в случае полного доминирования?",
+        opts: [
+          "По генотипу 3 : 1, по фенотипу 1 : 2 : 1",
+          "По генотипу 1 : 2 : 1, по фенотипу 3 : 1",
+          "По генотипу и фенотипу 1 : 1",
+          "По генотипу 1 : 2 : 1, по фенотипу 1 : 2 : 1"
+        ],
+        ans: 1,
+        exp: "Во втором законе Менделя при полном доминировании генотипы AA : 2Aa : aa (1 : 2 : 1), а фенотипы 3 : 1."
+      },
+      {
+        sec: "sec3", card: "3.1 Моногибридное скрещивание",
+        q: "При скрещивании двух растений ночной красавицы с розовыми цветками (неполное доминирование) какая доля потомства будет иметь розовые цветки?",
+        opts: ["25%", "50%", "75%", "100%"],
+        ans: 1,
+        exp: "Aa × Aa → 25% AA (красные), 50% Aa (розовые), 25% aa (белые)."
+      },
+      // Card 8: Дигибридное скрещивание (sec3)
+      {
+        sec: "sec3", card: "3.2 Дигибридное скрещивание",
+        q: "Какое расщепление по фенотипу получается в F₂ при скрещивании двух дигетерозигот (AaBb × AaBb) при независимом наследовании и полном доминировании?",
+        opts: ["3 : 1", "1 : 1 : 1 : 1", "9 : 3 : 3 : 1", "9 : 7"],
+        ans: 2,
+        exp: "По III закону Менделя в решётке Пеннета 4×4 образуется 4 фенотипических класса в соотношении 9 : 3 : 3 : 1."
+      },
+      {
+        sec: "sec3", card: "3.2 Дигибридное скрещивание",
+        q: "При каком обязательном условии выполняется III закон Менделя (независимого наследования)?",
+        opts: [
+          "Гены разных признаков должны лежать в одной хромосоме",
+          "Гены разных признаков должны располагаться в разных (негомологичных) парах хромосом",
+          "Оба родителя должны быть рецессивными гомозиготами",
+          "Признаки должны быть сцеплены с X-хромосомой"
+        ],
+        ans: 1,
+        exp: "Независимое распределение возможно только для генов, лежащих в разных парах хромосом."
+      },
+      // Card 9: Анализирующее скрещивание (sec3)
+      {
+        sec: "sec3", card: "3.3 Анализирующее скрещивание",
+        q: "С какой особью скрещивают исследуемый организм с доминантным фенотипом при анализирующем скрещивании?",
+        opts: [
+          "С доминантной гомозиготой (AA)",
+          "С гетерозиготой (Aa)",
+          "С рецессивной гомозиготой (aa)",
+          "С особью другого биологического вида"
+        ],
+        ans: 2,
+        exp: "Рецессивная гомозигота (aa) даёт только рецессивные гаметы (a), не маскирующие аллели исследуемого организма."
+      },
+      {
+        sec: "sec3", card: "3.3 Анализирующее скрещивание",
+        q: "В результате анализирующего скрещивания особи с доминантным фенотипом всё потомство оказалось единообразным (100% с доминантным признаком). Каков генотип исследуемой особи?",
+        opts: ["AA", "Aa", "aa", "Определить невозможно"],
+        ans: 0,
+        exp: "Единообразие Fₐ (AA × aa → 100% Aa) доказывает, что исследуемая особь — доминантная гомозигота (AA)."
+      },
+      // Card 10: Сцепленное наследование и кроссинговер (sec3)
+      {
+        sec: "sec3", card: "3.4 Сцепленное наследование и кроссинговер",
+        q: "Сколько групп сцепления у диплоидного организма, если в его соматических клетках содержится 14 хромосом?",
+        opts: ["28", "14", "7", "4"],
+        ans: 2,
+        exp: "Число групп сцепления равно гаплоидному набору хромосом: 2n = 14 → n = 7."
+      },
+      {
+        sec: "sec3", card: "3.4 Сцепленное наследование и кроссинговер",
+        q: "В анализирующем скрещивании дигетерозиготы получено 420, 410, 85 и 85 потомков. Чему равно расстояние между исследуемыми генами в морганидах?",
+        opts: ["8,5 морганид", "17 морганид", "41,5 морганиды", "83 морганиды"],
+        ans: 1,
+        exp: "Доля кроссоверных потомков = (85 + 85) / (420 + 410 + 85 + 85) = 170 / 1000 = 17%, что равно 17 морганидам."
+      },
+      // Card 11: Генетика пола (sec3)
+      {
+        sec: "sec3", card: "3.5 Генетика пола",
+        q: "У какой группы животных гетерогаметным является женский пол (ZW), а гомогаметным — мужской (ZZ)?",
+        opts: [
+          "У человека и млекопитающих",
+          "У плодовых мушек дрозофил",
+          "У птиц и бабочек",
+          "У всех позвоночных животных"
+        ],
+        ans: 2,
+        exp: "У птиц, бабочек и части пресмыкающихся самки имеют половые хромосомы ZW, а самцы — ZZ."
+      },
+      {
+        sec: "sec3", card: "3.5 Генетика пола",
+        q: "Почему рецессивные X-сцепленные заболевания (гемофилия, дальтонизм) значительно чаще проявляются у мужчин, чем у женщин?",
+        opts: [
+          "Мужчины имеют две X-хромосомы",
+          "У мужчин только одна X-хромосома, и в Y-хромосоме нет парного доминантного аллеля",
+          "Гены этих болезней находятся в Y-хромосоме",
+          "У женщин эти гены разрушаются при мейозе"
+        ],
+        ans: 1,
+        exp: "У мужчин гены X-хромосомы находятся в гемизиготном состоянии, поэтому даже один рецессивный аллель сразу проявляется."
+      },
+      // Card 12: Взаимодействие неаллельных генов (sec3)
+      {
+        sec: "sec3", card: "3.6 Взаимодействие неаллельных генов",
+        q: "Как называется взаимодействие, при котором один неаллельный ген (супрессор) подавляет проявление другого неаллельного гена (например, расщепление 13 : 3)?",
+        opts: ["Комплементарность", "Эпистаз", "Полимерия", "Кодоминирование"],
+        ans: 1,
+        exp: "Эпистаз — подавление действия одного неаллельного гена другим (доминантным или рецессивным ингибитором)."
+      },
+      {
+        sec: "sec3", card: "3.6 Взаимодействие неаллельных генов",
+        q: "Каким типом взаимодействия неаллельных генов определяется наследование цвета кожи и роста человека (чем больше доминантных аллелей разных генов, тем ярче признак)?",
+        opts: [
+          "Кумулятивной полимерией",
+          "Рецессивным эпистазом",
+          "Неполным доминированием",
+          "Плейотропией"
+        ],
+        ans: 0,
+        exp: "Количественные признаки (цвет кожи, рост, урожайность) наследуются по типу кумулятивной полимерии — суммирования эффектов неаллельных генов."
+      },
+      // Card 13: Плейотропия и множественный аллелизм (sec3)
+      {
+        sec: "sec3", card: "3.7 Плейотропия и множ. аллелизм",
+        q: "Что такое плейотропия?",
+        opts: [
+          "Влияние одного гена на развитие сразу нескольких признаков организма (например, синдром Марфана)",
+          "Наличие в популяции более двух аллелей одного гена",
+          "Суммирование действия нескольких генов на один признак",
+          "Удвоение числа хромосом в клетке"
+        ],
+        ans: 0,
+        exp: "Плейотропия — множественное действие одного гена на несколько разных признаков."
+      },
+      {
+        sec: "sec3", card: "3.7 Плейотропия и множ. аллелизм",
+        q: "Сколько аллелей гена групп крови АВ0 одновременно присутствует в генотипе одного здорового человека?",
+        opts: [
+          "Все три аллеля (Iᴬ, Iᴮ, i⁰)",
+          "Только два аллеля из трёх возможных",
+          "Только один аллель",
+          "Четыре аллеля"
+        ],
+        ans: 1,
+        exp: "Несмотря на множественный аллелизм в популяции (3 аллеля), у диплоидного организма в гомологичных хромосомах всегда ровно 2 аллеля."
+      },
+      // Card 14: Популяционная генетика (sec3)
+      {
+        sec: "sec3", card: "3.8 Популяционная генетика",
+        q: "Какая формула выражает распределение частот генотипов в идеальной популяции по закону Харди–Вайнберга?",
+        opts: [
+          "p + q = 1",
+          "p² + 2pq + q² = 1",
+          "p² + q² = 1",
+          "2p + 2q = 1"
+        ],
+        ans: 1,
+        exp: "p² — частота AA, 2pq — частота гетерозигот Aa, q² — частота aa; их сумма равна 1."
+      },
+      {
+        sec: "sec3", card: "3.8 Популяционная генетика",
+        q: "В популяции частота рецессивного аллеля (q) равна 0,2. Какова доля гетерозигот (2pq) при выполнении закона Харди–Вайнберга?",
+        opts: ["0,04 (4%)", "0,16 (16%)", "0,32 (32%)", "0,64 (64%)"],
+        ans: 2,
+        exp: "Если q = 0,2, то p = 1 − 0,2 = 0,8. Доля гетерозигот 2pq = 2 × 0,8 × 0,2 = 0,32 (32%)."
+      },
+      // Card 15: Изменчивость (sec3)
+      {
+        sec: "sec3", card: "3.9 Изменчивость",
+        q: "Какой вид изменчивости возникает под влиянием условий среды, не затрагивает генотип, не передаётся по наследству и ограничен нормой реакции?",
+        opts: [
+          "Комбинативная",
+          "Мутационная",
+          "Модификационная (фенотипическая)",
+          "Геномная"
+        ],
+        ans: 2,
+        exp: "Модификационная (ненаследственная) изменчивость носит массовый, определённый и обратимый характер в пределах нормы реакции."
+      },
+      {
+        sec: "sec3", card: "3.9 Изменчивость",
+        q: "К какому типу мутаций относится синдром Дауна (трисомия по 21-й паре хромосом, 47 хромосом в кариотипе)?",
+        opts: [
+          "Генная (точечная) мутация",
+          "Хромосомная перестройка (инверсия)",
+          "Геномная мутация (анеуплоидия)",
+          "Соматическая модификация"
+        ],
+        ans: 2,
+        exp: "Изменение числа хромосом (кратное — полиплоидия, некратное — анеуплоидия) относится к геномным мутациям."
+      }
+    ];
+
+    let currentFilter = 'all';
+    const userAnswers = new Array(QUIZ_DATA.length).fill(null);
+    let quizChecked = false;
+
+    const quizContainer = document.getElementById('quiz-container');
+    const quizProgressLabel = document.getElementById('quiz-progress-label');
+    const quizProgressFill = document.getElementById('quiz-progress-fill');
+    const quizSummary = document.getElementById('quiz-summary');
+
+    function updateQuizProgress() {
+      const visibleIndices = QUIZ_DATA.map((q, i) => ({ q, i })).filter(x => currentFilter === 'all' || x.q.sec === currentFilter);
+      const answered = visibleIndices.filter(x => userAnswers[x.i] !== null).length;
+      const total = visibleIndices.length;
+      quizProgressLabel.textContent = `Отвечено: ${answered} / ${total}`;
+      quizProgressFill.style.width = total ? `${(answered / total) * 100}%` : '0%';
+    }
+
+    function renderQuiz() {
+      quizContainer.innerHTML = '';
+      QUIZ_DATA.forEach((item, idx) => {
+        if (currentFilter !== 'all' && item.sec !== currentFilter) return;
+
+        const qCard = document.createElement('div');
+        qCard.className = 'q-card';
+        qCard.id = 'qcard-' + idx;
+
+        if (quizChecked) {
+          if (userAnswers[idx] === item.ans) qCard.classList.add('q-correct');
+          else qCard.classList.add('q-wrong');
+        }
+
+        const optsHtml = item.opts.map((optText, oIdx) => {
+          const checkedAttr = userAnswers[idx] === oIdx ? 'checked' : '';
+          let extraCls = '';
+          if (quizChecked) {
+            if (oIdx === item.ans) extraCls = 'opt-right';
+            else if (userAnswers[idx] === oIdx && oIdx !== item.ans) extraCls = 'opt-wrong';
+          }
+          return `
+            <label class="q-opt ${extraCls}">
+              <input type="radio" name="q_${idx}" value="${oIdx}" ${checkedAttr} ${quizChecked ? 'disabled' : ''} />
+              <span>${optText}</span>
+            </label>
+          `;
+        }).join('');
+
+        qCard.innerHTML = `
+          <div class="q-meta">
+            <span><strong>Вопрос ${idx + 1}</strong></span>
+            <span>Карточка плаката: <strong>${item.card}</strong></span>
+          </div>
+          <p class="q-text">${item.q}</p>
+          <div class="q-options">${optsHtml}</div>
+          <div class="q-explain ${quizChecked ? 'show' : ''}">
+            <strong>Пояснение:</strong> ${item.exp}
+          </div>
+        `;
+        quizContainer.appendChild(qCard);
+      });
+
+      updateQuizProgress();
+    }
+
+    quizContainer.addEventListener('change', e => {
+      if (e.target.type === 'radio' && !quizChecked) {
+        const idx = parseInt(e.target.name.split('_')[1], 10);
+        userAnswers[idx] = parseInt(e.target.value, 10);
+        updateQuizProgress();
+      }
+    });
+
+    document.getElementById('quiz-filters').addEventListener('click', e => {
+      if (e.target.classList.contains('filter-btn')) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        currentFilter = e.target.dataset.filter;
+        renderQuiz();
+      }
+    });
+
+    document.getElementById('quiz-submit-btn').addEventListener('click', () => {
+      quizChecked = true;
+      renderQuiz();
+
+      const visible = QUIZ_DATA.map((q, i) => ({ q, i })).filter(x => currentFilter === 'all' || x.q.sec === currentFilter);
+      const total = visible.length;
+      const right = visible.filter(x => userAnswers[x.i] === x.q.ans).length;
+      const pct = Math.round((right / total) * 100);
+
+      const s1 = QUIZ_DATA.map((q, i) => ({ q, i })).filter(x => x.q.sec === 'sec1');
+      const s2 = QUIZ_DATA.map((q, i) => ({ q, i })).filter(x => x.q.sec === 'sec2');
+      const s3 = QUIZ_DATA.map((q, i) => ({ q, i })).filter(x => x.q.sec === 'sec3');
+      const r1 = s1.filter(x => userAnswers[x.i] === x.q.ans).length;
+      const r2 = s2.filter(x => userAnswers[x.i] === x.q.ans).length;
+      const r3 = s3.filter(x => userAnswers[x.i] === x.q.ans).length;
+
+      let verdict = 'Нужно повторить материал плаката.';
+      if (pct >= 90) verdict = 'Превосходно! Уровень 90+ баллов ЕГЭ.';
+      else if (pct >= 75) verdict = 'Хороший результат! Осталось закрыть пару пробелов.';
+      else if (pct >= 55) verdict = 'Удовлетворительно. Разберите пояснения к ошибкам ниже.';
+
+      quizSummary.innerHTML = `
+        <h3>Результат теста: ${right} из ${total} (${pct}%)</h3>
+        <p style="margin:0 0 8px;">${verdict}</p>
+        ${currentFilter === 'all' ? `
+          <div class="summary-stats">
+            <div class="stat-pill">1) Понятия генетики: <strong>${r1} / 6</strong></div>
+            <div class="stat-pill">2) История генетики: <strong>${r2} / 6</strong></div>
+            <div class="stat-pill">3) Закономерности: <strong>${r3} / 18</strong></div>
+          </div>
+        ` : ''}
+      `;
+      quizSummary.classList.add('show');
+      quizSummary.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.getElementById('quiz-reset-btn').addEventListener('click', () => {
+      quizChecked = false;
+      for (let i = 0; i < userAnswers.length; i++) userAnswers[i] = null;
+      quizSummary.classList.remove('show');
+      renderQuiz();
+      document.getElementById('tab-quiz').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Initial render
+    renderQuiz();
+  </script>
+</body>
+</html>
